@@ -3,7 +3,8 @@ import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Comptabilitat I · Plataforma d'estudi", template: "%s · Comptabilitat I" },
+  title: { default: "Plataforma Garnier · Comptabilitat I", template: "%s · Plataforma Garnier" },
+  applicationName: "Plataforma Garnier",
   description: "Pràctica d'assentaments i classificació de comptes per a Comptabilitat I.",
 };
 
