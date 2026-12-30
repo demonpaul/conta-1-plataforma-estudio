@@ -20,3 +20,8 @@
 
 **Decisió:** sense `next/font/google` en aquesta fase.
 **Motiu:** evita descàrregues de fonts en temps de compilació; es pot revisar a la fase de disseny.
+
+## ADR-005 · Regió París (cdg1) i web pública (2026-12-30)
+
+**Decisió:** les funcions de Vercel s'executen a París (`cdg1`) i la web és pública des del primer desplegament.
+**Motiu:** Vercel no té regió a Espanya; París és la més propera i coincideix amb Supabase (eu-west-3), així cada consulta a la base de dades no creua l'Atlàntic. La propietària va triar mantenir la web pública.
