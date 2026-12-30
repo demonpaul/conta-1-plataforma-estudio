@@ -15,3 +15,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Normes del projecte
+
+- Llegeix `docs/` abans de canviar res; les decisions són a `docs/DECISIONS.md`.
+- Interfície en català.
+- Cap canvi és "fet" sense `pnpm check`, `pnpm build` i `pnpm test:e2e` en verd.
+- Mai cap secret al repositori ni la clau `service_role` a l'aplicació.
+- Els canvis de `docs/DEVELOPMENT_WORKFLOW.md` → "Punts d'aprovació" requereixen aprovació explícita.
