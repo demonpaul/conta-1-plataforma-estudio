@@ -13,3 +13,13 @@ test("envia les capçaleres de seguretat", async ({ request }) => {
   expect(res.headers()["x-content-type-options"]).toBe("nosniff");
   expect(res.headers()["x-powered-by"]).toBeUndefined();
 });
+
+test("la teoria té l'índex i tots els temes", async ({ page }) => {
+  await page.goto("/teoria");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Teoria");
+  await expect(page.getByRole("navigation", { name: "Índex" }).getByRole("link")).toHaveCount(11);
+  await page.getByRole("link", { name: "Tancament, PyG i balanç" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Tancament, PyG i balanç", level: 2 }),
+  ).toBeInViewport();
+});
