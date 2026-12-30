@@ -91,7 +91,7 @@ export function ExamSession() {
             ],
             ["PyG i balanç", "Un balanç de comprovació i 6 imports a calcular", EXAM_WEIGHTS.pyg],
           ].map(([t, d, w]) => (
-            <li key={t as string} className="rounded-xl border border-line p-4">
+            <li key={t as string} className="card p-4">
               <span className="text-xs font-medium text-muted">{pct(w as number)} de la nota</span>
               <h2 className="mt-1 font-semibold">{t}</h2>
               <p className="mt-1 text-sm text-muted">{d}</p>
@@ -101,11 +101,7 @@ export function ExamSession() {
         <p className="mt-4 text-sm text-muted">
           No veuràs la correcció fins que el lliuris. Pots anar i tornar entre parts.
         </p>
-        <button
-          type="button"
-          onClick={start}
-          className="mt-6 rounded-lg bg-foreground px-5 py-2.5 font-medium text-background"
-        >
+        <button type="button" onClick={start} className="mt-6 btn btn-primary">
           Comença l&apos;examen
         </button>
       </div>
@@ -299,23 +295,19 @@ function ExamInProgress({
               type="button"
               disabled={qi === 0}
               onClick={() => setQi(qi - 1)}
-              className="rounded-lg border border-line px-3 py-1.5 text-sm disabled:opacity-40"
+              className="btn btn-ghost"
             >
               Anterior
             </button>
             {qi < exam.entries.length - 1 ? (
-              <button
-                type="button"
-                onClick={() => setQi(qi + 1)}
-                className="rounded-lg bg-foreground px-3 py-1.5 text-sm text-background"
-              >
+              <button type="button" onClick={() => setQi(qi + 1)} className="btn btn-primary">
                 Següent
               </button>
             ) : (
               <button
                 type="button"
                 onClick={() => setTab("classification")}
-                className="rounded-lg bg-foreground px-3 py-1.5 text-sm text-background"
+                className="btn btn-primary"
               >
                 Vés a la classificació
               </button>
@@ -362,11 +354,7 @@ function ExamInProgress({
             ))}
           </ol>
           <div className="mt-4 flex justify-end">
-            <button
-              type="button"
-              onClick={() => setTab("pyg")}
-              className="rounded-lg bg-foreground px-3 py-1.5 text-sm text-background"
-            >
+            <button type="button" onClick={() => setTab("pyg")} className="btn btn-primary">
               Vés a la PyG i el balanç
             </button>
           </div>
@@ -491,7 +479,7 @@ function ExamReview({
             ["PyG i balanç", result.pyg, EXAM_WEIGHTS.pyg],
           ] as const
         ).map(([t, s, w]) => (
-          <li key={t} className="rounded-xl border border-line p-4">
+          <li key={t} className="card p-4">
             <span className="text-xs text-muted">{pct(w)} de la nota</span>
             <h2 className="font-semibold">{t}</h2>
             <p className="mt-1 text-2xl tabular-nums">
@@ -567,7 +555,7 @@ function ExamReview({
               const right = q.options[q.correctIndex];
               const mine = typeof chosen === "number" ? q.options[chosen] : undefined;
               return (
-                <li key={q.id} className="rounded-xl border border-line p-4 text-sm">
+                <li key={q.id} className="card p-4 text-sm">
                   {q.context && <p className="text-muted">{q.context}</p>}
                   <p className="font-medium">{q.prompt}</p>
                   {right && typeof right.value !== "string" && (
@@ -588,11 +576,7 @@ function ExamReview({
         </>
       )}
 
-      <button
-        type="button"
-        onClick={onRestart}
-        className="mt-10 rounded-lg bg-foreground px-5 py-2.5 font-medium text-background"
-      >
+      <button type="button" onClick={onRestart} className="mt-10 btn btn-primary">
         Fes un altre examen
       </button>
     </section>

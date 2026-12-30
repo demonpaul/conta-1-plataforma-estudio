@@ -18,7 +18,7 @@ const MODE: Record<string, string> = { examen: "Examen", estudi: "Estudi", falla
 export default function EstadistiquesPage() {
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8">
-      <h1 className="text-2xl font-semibold tracking-tight">Estadístiques i historial</h1>
+      <h1 className="display text-4xl sm:text-5xl">Estadístiques i historial</h1>
       <div className="mt-6">
         <Suspense fallback={<p className="text-muted">Carregant…</p>}>
           <Stats />
@@ -32,7 +32,7 @@ async function Stats() {
   const user = await getUser();
   if (!user) {
     return (
-      <p className="rounded-xl border border-line p-4 text-sm">
+      <p className="card p-4 text-sm">
         <Link href="/entrar?next=/estadistiques" className="underline">
           Entra
         </Link>{" "}
@@ -80,7 +80,7 @@ async function Stats() {
 
   if (attempts.data.length === 0 && runs.data.length === 0) {
     return (
-      <p className="rounded-xl border border-line p-4 text-sm">
+      <p className="card p-4 text-sm">
         Encara no tens resultats desats. Comença per{" "}
         <Link href="/classificacio" className="underline">
           classificació
@@ -101,17 +101,17 @@ async function Stats() {
   return (
     <div className="space-y-10">
       <ul className="grid gap-3 sm:grid-cols-3">
-        <li className="rounded-xl border border-line p-4">
+        <li className="card p-4">
           <span className="text-xs text-muted">Exàmens fets</span>
           <p className="text-3xl font-semibold tabular-nums">{exams.length}</p>
         </li>
-        <li className="rounded-xl border border-line p-4">
+        <li className="card p-4">
           <span className="text-xs text-muted">Nota mitjana d&apos;examen</span>
           <p className="text-3xl font-semibold tabular-nums">
             {avgExam === null ? "—" : fmt(avgExam)}
           </p>
         </li>
-        <li className="rounded-xl border border-line p-4">
+        <li className="card p-4">
           <span className="text-xs text-muted">Encert en classificació</span>
           <p className="text-3xl font-semibold tabular-nums">
             {classTotal ? `${Math.round((classOk / classTotal) * 100)} %` : "—"}

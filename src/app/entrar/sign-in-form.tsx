@@ -33,11 +33,7 @@ export function SignInForm({ next }: { next?: string }) {
           {state.message}
         </p>
       )}
-      <button
-        type="submit"
-        disabled={pending}
-        className="rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background disabled:opacity-50"
-      >
+      <button type="submit" disabled={pending} className="btn btn-primary">
         {pending ? "Enviant…" : "Envia'm l'enllaç"}
       </button>
     </form>

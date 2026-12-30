@@ -111,11 +111,7 @@ export function StudySession({
           Tens <strong>{templateIds.length}</strong> models pendents de dominar. Cada pregunta surt
           amb xifres noves.
         </p>
-        <button
-          type="button"
-          onClick={start}
-          className="mt-4 rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background"
-        >
+        <button type="button" onClick={start} className="mt-4 btn btn-primary">
           Practica les fallades
         </button>
       </div>
@@ -150,7 +146,7 @@ export function StudySession({
               return (
                 <li key={t.n}>
                   <label
-                    className={`flex h-full cursor-pointer gap-3 rounded-xl border p-3 transition ${
+                    className={`flex h-full cursor-pointer gap-3 rounded-2xl border bg-[var(--card)] p-3.5 transition ${
                       on ? "border-foreground bg-surface" : "border-line hover:border-foreground"
                     }`}
                   >
@@ -193,7 +189,7 @@ export function StudySession({
             type="button"
             onClick={start}
             disabled={selected.length === 0}
-            className="rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background disabled:opacity-40"
+            className="btn btn-primary"
           >
             Comença
           </button>
@@ -247,7 +243,7 @@ export function StudySession({
               {wrong.map((a) => {
                 const right = a.question.options[a.question.correctIndex];
                 return (
-                  <li key={a.question.id} className="rounded-xl border border-line p-4 text-sm">
+                  <li key={a.question.id} className="card p-4 text-sm">
                     {a.question.context && <p className="text-muted">{a.question.context}</p>}
                     <p className="font-medium">{a.question.prompt}</p>
                     {right && typeof right.value !== "string" && (
@@ -263,19 +259,11 @@ export function StudySession({
           </>
         )}
         <div className="mt-8 flex flex-wrap gap-3">
-          <button
-            type="button"
-            onClick={start}
-            className="rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background"
-          >
+          <button type="button" onClick={start} className="btn btn-primary">
             {templateIds ? "Una altra ronda de fallades" : "Una altra ronda dels mateixos temes"}
           </button>
           {!templateIds && (
-            <button
-              type="button"
-              onClick={() => setQuestions(null)}
-              className="rounded-lg border border-line px-4 py-2 text-sm font-medium hover:border-foreground"
-            >
+            <button type="button" onClick={() => setQuestions(null)} className="btn btn-ghost">
               Canvia de temes
             </button>
           )}
@@ -299,7 +287,7 @@ export function StudySession({
       </div>
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface">
         <div
-          className="h-full bg-foreground transition-all"
+          className="h-full rounded-full bg-accent transition-all"
           style={{ width: `${(answers.length / questions.length) * 100}%` }}
         />
       </div>
@@ -349,12 +337,7 @@ export function StudySession({
                 {current.chosen === q.correctIndex ? "Correcte" : "Incorrecte"}
               </p>
               {q.concept && <p className="mt-1">{q.concept}</p>}
-              <button
-                type="button"
-                onClick={next}
-                autoFocus
-                className="mt-3 rounded-lg bg-foreground px-4 py-2 font-medium text-background"
-              >
+              <button type="button" onClick={next} autoFocus className="mt-3 btn btn-primary">
                 {index < questions.length - 1 ? "Següent" : "Veure el resultat"}
               </button>
             </div>

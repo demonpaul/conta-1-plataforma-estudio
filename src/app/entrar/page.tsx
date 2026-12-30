@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Entra" };
 export default function EntrarPage({ searchParams }: PageProps<"/entrar">) {
   return (
     <main className="mx-auto w-full max-w-md px-4 py-12">
-      <h1 className="text-2xl font-semibold tracking-tight">Entra per desar el progrés</h1>
+      <h1 className="display text-4xl sm:text-5xl">Entra per desar el progrés</h1>
       <p className="mt-2 text-sm text-muted">
         Et enviarem un enllaç al correu; no cal contrasenya. Pots practicar sense entrar, però
         aleshores no es desen les fallades, les estadístiques ni l&apos;historial.
