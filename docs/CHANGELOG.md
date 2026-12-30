@@ -2,6 +2,10 @@
 
 ## 0.2.0 · sense publicar
 
+- Motor de preguntes en TypeScript: catàleg de comptes amb classificació, assentaments, format d'imports, construcció i validació de preguntes, regeneració per id.
+- Banc de contingut buit amb validació automàtica de cada plantilla (300 llavors).
+- Correcció de seguretat: `handle_new_user` ja no es pot cridar des de l'API.
+
 - Esquema inicial de la base de dades: `profiles`, `attempts`, `attempt_answers`, `question_progress`, `classification_runs`.
 - RLS a totes les taules i proves automàtiques (`pnpm test:db`).
 

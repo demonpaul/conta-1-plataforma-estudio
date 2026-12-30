@@ -12,6 +12,20 @@ Monòlit Next.js (App Router) amb tres capes:
 
 Cada pregunta s'identifica com `plantilla#llavor`. El generador (`src/lib/engine`) és determinista: la mateixa llavor produeix la mateixa pregunta al client i al servidor, així que el servidor no s'ha de fiar del que envia el navegador.
 
+### Mòduls del motor (`src/lib/engine`)
+
+| Mòdul         | Fa                                                                          |
+| ------------- | --------------------------------------------------------------------------- |
+| `rng.ts`      | Generador determinista (mulberry32), enters, triar i barrejar               |
+| `money.ts`    | Arrodoniment a cèntims i format 1.234,56                                    |
+| `accounts.ts` | Catàleg de comptes amb la classificació A, P, PN, I o G                     |
+| `entry.ts`    | Assentaments: quadre, clau canònica i text en format d'examen               |
+| `question.ts` | Plantilles, construcció i validació de preguntes, banc i regeneració per id |
+
+Una plantilla retorna l'enunciat, la resposta correcta i distractors amb el seu perquè. `buildQuestion` només dona una pregunta si la correcta és vàlida (i quadra, si és un assentament), hi ha 3 distractors vàlids i diferents, i tots els comptes existeixen al catàleg; si no, ho torna a provar fins a 40 vegades i, si cal, retorna `null`.
+
+El contingut real viu a `src/lib/content/bank.ts`; `bank.test.ts` valida cada plantilla amb 300 llavors a la CI.
+
 ## Estructura de carpetes
 
 | Carpeta                | Contingut                                           |
