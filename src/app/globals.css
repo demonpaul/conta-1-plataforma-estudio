@@ -8,8 +8,8 @@
   --muted: #5f6368;
   --line: #e4e4e7;
   --surface: #f6f6f7;
-  --accent: #b8f5d0;
-  --accent-ink: #0b5133;
+  --accent: #e3f21d;
+  --accent-ink: #0b0b0c;
   --ok: #157347;
   --ok-bg: #e7f6ee;
   --bad: #b42318;
@@ -23,7 +23,7 @@
     --muted: #a1a1aa;
     --line: #27272a;
     --surface: #161618;
-    --accent: #b8f5d0;
+    --accent: #e3f21d;
     --accent-ink: #0b0b0c;
     --ok: #6ee7a8;
     --ok-bg: #0f2a1d;
@@ -46,6 +46,7 @@
   --color-bad-bg: var(--bad-bg);
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --font-display: var(--font-display), Impact, "Arial Narrow", sans-serif;
 }
 
 body {
@@ -57,4 +58,14 @@ body {
 :focus-visible {
   outline: 2px solid var(--foreground);
   outline-offset: 2px;
+}
+
+/* Groc de marca per a text: més fosc en mode clar perquè es llegeixi sobre blanc. */
+.text-accent-display {
+  color: #8a9400;
+}
+@media (prefers-color-scheme: dark) {
+  .text-accent-display {
+    color: var(--accent);
+  }
 }

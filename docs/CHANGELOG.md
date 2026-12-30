@@ -2,6 +2,8 @@
 
 ## 0.6.0 · sense publicar
 
+- Nom «Plataforma Garnier», icona «PG», imatge per compartir i color de marca groc.
+
 - Inici de sessió amb enllaç al correu (Supabase Auth, sense contrasenya) i botó per sortir.
 - Es desen les sessions d'estudi, les rondes de classificació i els exàmens; el servidor recalcula sempre la correcció a partir de les llavors.
 - Fallades: models fallats pendents de dominar (3 encerts seguits per treure'ls), per practicar amb xifres noves.

@@ -25,3 +25,8 @@
 
 **Decisió:** les funcions de Vercel s'executen a París (`cdg1`) i la web és pública des del primer desplegament.
 **Motiu:** Vercel no té regió a Espanya; París és la més propera i coincideix amb Supabase (eu-west-3), així cada consulta a la base de dades no creua l'Atlàntic. La propietària va triar mantenir la web pública.
+
+## ADR-006 · Marca pròpia «Plataforma Garnier» (2026-12-30)
+
+**Decisió:** icona «PG» i imatge per compartir pròpies, en negre i groc fosforit (#e3f21d), amb la tipografia Anton (llicència SIL OFL, inclosa a `src/fonts/Anton-OFL.txt`) servida des del repositori.
+**Motiu:** la propietària volia l'estil d'un cartel d'una altra marca; s'ha fet un disseny propi inspirat en aquest estil perquè la web és pública i no ha de dur logos de tercers.
