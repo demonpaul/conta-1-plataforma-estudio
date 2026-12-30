@@ -1,6 +1,11 @@
 # Canvis
 
-## 0.4.0 · sense publicar
+## 0.5.0 · sense publicar
+
+- Simulacre d'examen: 20 assentaments, 20 comptes per classificar i un exercici de saldos, PyG i balanç amb 6 imports. Nota sobre 10 (34 % / 33 % / 33 %), correcció de cada part i explicació de com es calcula cada total.
+- L'exercici de PyG i balanç es genera nou cada vegada i sempre quadra (balanç de comprovació i actiu = PN + passiu).
+
+## 0.4.0
 
 - Assentaments per temes: 34 models en 10 temes (els 27 models del dossier agrupats), amb xifres noves a cada pregunta, 4 opcions en format d'examen i explicació de cada opció.
 - Mode estudi amb tria de temes i nombre de preguntes, resultat per tema i repàs de les fallades.
