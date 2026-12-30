@@ -7,7 +7,7 @@ export interface NavItem {
 export const NAV: readonly NavItem[] = [
   { href: "/", label: "Inici", ready: true },
   { href: "/classificacio", label: "Classificació", ready: true },
-  { href: "/estudi", label: "Estudi", ready: false },
+  { href: "/estudi", label: "Estudi", ready: true },
   { href: "/examen", label: "Examen", ready: false },
   { href: "/fallades", label: "Fallades", ready: false },
   { href: "/teoria", label: "Teoria", ready: false },
