@@ -1,4 +1,4 @@
-# Comptabilitat I · Plataforma d'estudi
+# Plataforma Garnier · Comptabilitat I
 
 Aplicació web per practicar assentaments i la classificació de comptes de Comptabilitat I (PGC 2007).
 
