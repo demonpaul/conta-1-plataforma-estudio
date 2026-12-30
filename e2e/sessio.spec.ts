@@ -4,7 +4,7 @@ test("sense sessió, la capçalera ofereix entrar i les pàgines personals ho de
   page,
 }) => {
   await page.goto("/");
-  await expect(page.getByRole("link", { name: "Entra" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Entra", exact: true })).toBeVisible();
 
   await page.goto("/fallades");
   await expect(page.getByText("per veure i practicar les teves fallades")).toBeVisible();
@@ -30,4 +30,10 @@ test("una redirecció d'entrada externa no s'accepta", async ({ request }) => {
   const res = await request.get("/auth/callback?code=x&next=//evil.com", { maxRedirects: 0 });
   expect(res.status()).toBeGreaterThanOrEqual(300);
   expect(res.headers()["location"]).not.toContain("evil.com");
+});
+
+test("la configuració demana entrar si no hi ha sessió", async ({ page }) => {
+  await page.goto("/configuracio");
+  await expect(page.getByRole("heading", { name: "Configuració" })).toBeVisible();
+  await expect(page.getByText("per canviar la configuració")).toBeVisible();
 });

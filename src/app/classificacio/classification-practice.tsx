@@ -139,7 +139,7 @@ export function ClassificationPractice({ accounts }: { accounts: readonly Accoun
         aria-label="Progrés de la ronda"
       >
         <div
-          className="h-full bg-foreground transition-all"
+          className="h-full rounded-full bg-accent transition-all"
           style={{ width: `${(answers.length / round.length) * 100}%` }}
         />
       </div>
@@ -210,12 +210,7 @@ export function ClassificationPractice({ accounts }: { accounts: readonly Accoun
                       : WHY[item.account.cls]}
                   </p>
                 )}
-                <button
-                  type="button"
-                  onClick={next}
-                  className="mt-4 rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background"
-                  autoFocus
-                >
+                <button type="button" onClick={next} className="mt-4 btn btn-primary" autoFocus>
                   {index < round.length - 1 ? "Següent" : "Veure el resultat"}
                 </button>
               </div>
@@ -315,11 +310,7 @@ function Results({
             ))}
           </select>
         </label>
-        <button
-          type="button"
-          onClick={onRestart}
-          className="rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background"
-        >
+        <button type="button" onClick={onRestart} className="btn btn-primary">
           Nova ronda
         </button>
       </div>

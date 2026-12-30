@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Fallades" };
 export default function FalladesPage() {
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8">
-      <h1 className="text-2xl font-semibold tracking-tight">Fallades</h1>
+      <h1 className="display text-4xl sm:text-5xl">Fallades</h1>
       <p className="mt-1 text-sm text-muted">
         Els models d&apos;assentament que has fallat a l&apos;estudi o a l&apos;examen. Un model
         surt de la llista quan l&apos;encertes tres vegades seguides.
@@ -29,7 +29,7 @@ async function Fallades() {
   const user = await getUser();
   if (!user) {
     return (
-      <p className="rounded-xl border border-line p-4 text-sm">
+      <p className="card p-4 text-sm">
         <Link href="/entrar?next=/fallades" className="underline">
           Entra
         </Link>{" "}

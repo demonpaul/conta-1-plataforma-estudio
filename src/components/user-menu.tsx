@@ -6,10 +6,7 @@ export async function UserMenu() {
   const user = await getUser();
   if (!user) {
     return (
-      <Link
-        href="/entrar"
-        className="rounded-md border border-line px-2.5 py-1.5 text-sm hover:border-foreground"
-      >
+      <Link href="/entrar" className="btn btn-primary !px-3 !py-1.5">
         Entra
       </Link>
     );

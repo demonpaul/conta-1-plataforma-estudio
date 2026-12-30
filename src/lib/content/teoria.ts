@@ -17,7 +17,7 @@ export interface TheorySection {
   table?: { head: string[]; rows: string[][] };
 }
 
-export const TEORIA: readonly TheorySection[] = [
+const BASE: readonly TheorySection[] = [
   {
     slug: "classificacio",
     title: "Com classificar un compte",
@@ -297,3 +297,188 @@ export const TEORIA: readonly TheorySection[] = [
     ],
   },
 ];
+
+/** Ampliacions de cada tema: més variants i exemples per estudiar sense fer cap test. */
+const EXTRA: Record<string, Partial<Pick<TheorySection, "points" | "examples" | "traps">>> = {
+  "compres-vendes": {
+    points: [
+      "Els descomptes dins de factura (comercials) rebaixen directament la base: no tenen compte propi.",
+      "Les despeses accessòries de la compra (transport, assegurança del trajecte) són més cost de la compra (600).",
+      "Envasos amb facultat de retorn: 406 (a retornar a proveïdors, rebaixa el deute) i 437 (a retornar per clients, rebaixa el dret).",
+    ],
+    examples: [
+      {
+        title: "Descompte del 2 % per pagament ràpid sobre una compra de 5.000 €",
+        entry: entry([line(121, "400")], [line(100, "606"), line(21, "472")]),
+      },
+      {
+        title: "Bestreta de 1.000 € + IVA a un proveïdor, per banc",
+        entry: entry([line(1000, "407"), line(210, "472")], [line(1210, "572")]),
+      },
+    ],
+  },
+  existencies: {
+    points: [
+      "Preu mitjà ponderat (PMP) = (valor de les existències + valor de les entrades) / (unitats existents + unitats entrades). Cada sortida es valora al PMP del moment.",
+      "Exemple de variació: EI 8.000 € i EF 9.500 €. El 610 queda amb saldo creditor de 1.500 €: menys despesa a la PyG.",
+    ],
+    examples: [
+      {
+        title: "Reversió d'un deteriorament de 400 €",
+        entry: entry([line(400, "390")], [line(400, "793")]),
+      },
+    ],
+  },
+  "iva-is": {
+    points: [
+      "Quan es paga l'IVA a ingressar: 4750 a 572. Si surt a compensar, el 4700 es fa servir a la liquidació següent.",
+      "Resultat de l'exercici = resultat abans d'impostos − impost sobre beneficis (630).",
+    ],
+    examples: [
+      {
+        title: "Pagament de l'IVA a ingressar de 2.500 €",
+        entry: entry([line(2500, "4750")], [line(2500, "572")]),
+      },
+      {
+        title:
+          "Liquidació amb 800 € a compensar del trimestre anterior (repercutit 6.000, suportat 4.000)",
+        entry: entry(
+          [line(6000, "477")],
+          [line(4000, "472"), line(800, "4700"), line(1200, "4750")],
+        ),
+      },
+    ],
+  },
+  clients: {
+    points: [
+      "Si es dona de baixa un client que ja tenia deteriorament, es reconeix la pèrdua (650 a 436) i s'anul·la el deteriorament (490 a 794).",
+      "Efecte descomptat impagat: el banc ens el carrega. L'efecte passa a impagat (4315 a 4311) i se salda el deute amb el banc (5208 a 572, amb les despeses al 626).",
+      "Factoring: segons el criteri de classe, el banc avança el 100 % i, mentre el client no paga, hi ha un deute amb el banc (5209).",
+    ],
+    examples: [
+      {
+        title: "Baixa d'un client dubtós de 2.000 € amb deteriorament previ",
+        entry: entry(
+          [line(2000, "650"), line(2000, "490")],
+          [line(2000, "436"), line(2000, "794")],
+        ),
+      },
+      {
+        title: "Efecte de 3.000 € descomptat i impagat (despeses 30 €)",
+        entry: entry([line(3000, "5208"), line(30, "626")], [line(3030, "572")]),
+      },
+    ],
+  },
+  nomines: {
+    points: [
+      "Pagament posterior de la Seguretat Social: 476 a 572. Pagament de les retencions a Hisenda: 4751 a 572.",
+      "Bestreta al treballador: 460 a 572; es descompta a la nòmina següent (a 460).",
+    ],
+    examples: [
+      {
+        title: "Ingrés de la Seguretat Social de 1.095 €",
+        entry: entry([line(1095, "476")], [line(1095, "572")]),
+      },
+      {
+        title: "Lloguer cobrat per avançat: 900 € corresponen a l'any vinent",
+        entry: entry([line(900, "752")], [line(900, "485")]),
+      },
+    ],
+  },
+  immobilitzat: {
+    points: [
+      "El cost inclou el preu i les despeses fins que l'actiu funciona (transport, instal·lació, honoraris), però no l'IVA deduïble.",
+      "En comprar un edifici, separa terreny (210, no s'amortitza) i construcció (211).",
+      "Intangible: aplicacions informàtiques (206), propietat industrial (203)… S'amortitza amb 680 a 280.",
+    ],
+    examples: [
+      {
+        title: "Compra d'un local de 200.000 € (60.000 terreny) a pagar en 3 anys",
+        entry: entry(
+          [line(60000, "210"), line(140000, "211"), line(42000, "472")],
+          [line(242000, "173")],
+        ),
+      },
+      {
+        title: "Amortització d'una aplicació informàtica de 3.000 € en 3 anys",
+        entry: entry([line(1000, "680")], [line(1000, "280")]),
+      },
+    ],
+  },
+  "patrimoni-net": {
+    points: [
+      "Ampliació de capital amb prima d'emissió: el nominal va al 100 i l'excés al 110.",
+      "Pagament del dividend: es paga el net i la retenció (19 %) és un deute amb Hisenda (4751).",
+    ],
+    examples: [
+      {
+        title: "Ampliació de 10.000 accions de 1 € emeses a 1,5 €",
+        entry: entry([line(15000, "572")], [line(10000, "100"), line(5000, "110")]),
+      },
+      {
+        title: "Pagament d'un dividend de 16.000 € amb retenció del 19 %",
+        entry: entry([line(16000, "526")], [line(3040, "4751"), line(12960, "572")]),
+      },
+    ],
+  },
+  inversions: {
+    points: [
+      "Bons i obligacions: 541 (curt termini) o 251 (llarg termini). Els interessos meritats i no cobrats van al 546, i l'ingrés al 761.",
+      "Crèdits concedits: 542 / 252. Els interessos són ingrés (762).",
+    ],
+    examples: [
+      {
+        title: "Compra de bons per 5.000 € a curt termini",
+        entry: entry([line(5000, "541")], [line(5000, "572")]),
+      },
+      {
+        title: "Interessos meritats de bons, pendents de cobrar, 150 €",
+        entry: entry([line(150, "546")], [line(150, "761")]),
+      },
+      {
+        title: "Fiança de 2.000 € lliurada per un lloguer de 5 anys",
+        entry: entry([line(2000, "260")], [line(2000, "572")]),
+      },
+    ],
+  },
+  financament: {
+    points: [
+      "Pòlissa de crèdit: només és deute el que se n'ha disposat (5201).",
+      "Interessos meritats i no pagats al tancament: 662 a 527.",
+    ],
+    examples: [
+      {
+        title: "Disposem 6.000 € d'una pòlissa de crèdit",
+        entry: entry([line(6000, "572")], [line(6000, "5201")]),
+      },
+      {
+        title: "Interessos meritats no pagats al tancament, 300 €",
+        entry: entry([line(300, "662")], [line(300, "527")]),
+      },
+      {
+        title: "Reclassificació de 10.000 € del llarg al curt termini",
+        entry: entry([line(10000, "170")], [line(10000, "5200")]),
+      },
+    ],
+  },
+  tancament: {
+    points: [
+      "Ordre de tancament: ajustos (periodificacions, amortitzacions, deterioraments, existències, impost) → regularització → comptes anuals.",
+    ],
+    traps: [
+      "Si el 129 té saldo deutor, el resultat és pèrdua: al patrimoni net resta.",
+      "El 610 es regularitza com qualsevol compte del grup 6, sigui quin sigui el seu saldo.",
+    ],
+  },
+};
+
+export const TEORIA: readonly TheorySection[] = BASE.map((s) => {
+  const x = EXTRA[s.slug];
+  if (!x) return s;
+  return {
+    ...s,
+    points: [...s.points, ...(x.points ?? [])],
+    examples: [...(s.examples ?? []), ...(x.examples ?? [])],
+    traps: [...(s.traps ?? []), ...(x.traps ?? [])],
+  };
+});

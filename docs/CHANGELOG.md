@@ -1,5 +1,11 @@
 # Canvis
 
+## 0.7.0 · sense publicar
+
+- Teoria contínua: tots els temes en una sola pàgina amb pestanyes fixes per tema, barra de progrés de lectura i botó «Següent». Contingut ampliat (més variants i 20 exemples nous, tots validats).
+- Disseny modern: capçalera fixa amb vidre, navegació amb la secció activa, targetes amb ombra i fons amb llum de marca, botons nous, pàgina d'inici amb portada.
+- Configuració: encerts seguits per dominar una fallada, exportar les dades (JSON) i esborrar tot el progrés.
+
 ## 0.6.0 · sense publicar
 
 - Teoria: resum dels 10 temes, mètode de classificació amb taula de comptes trampa, estructura de la PyG i el balanç, assentaments d'exemple en format d'examen (tots validats: quadren i fan servir comptes del quadre).

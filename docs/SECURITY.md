@@ -8,7 +8,7 @@
 - **Sessions:** galetes `httpOnly` gestionades per `@supabase/ssr`.
 - **Capçaleres:** `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, HSTS i sense `X-Powered-By` (configurat a `next.config.ts`). La Content Security Policy s'afegirà quan hi hagi autenticació.
 - **Dependències:** Dependabot setmanal i `pnpm audit` a la CI.
-- **Dades personals:** només el correu i el progrés d'estudi; s'oferirà exportar i esborrar el compte.
+- **Dades personals:** només el correu i el progrés d'estudi. A `/configuracio` es poden exportar (JSON) i esborrar tot el progrés. Esborrar el compte d'Auth requereix una funció SQL nova (pendent d'aprovació).
 
 ## Autenticació i desament
 
