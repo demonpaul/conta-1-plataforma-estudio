@@ -1,4 +1,4 @@
-import type { AccountCatalog } from "./accounts";
+import type { AccountNames } from "./accounts";
 import { type Entry, entryKey, hasPositiveAmounts, isBalanced } from "./entry";
 import { type Rng, createRng, shuffle } from "./rng";
 
@@ -15,6 +15,7 @@ export interface Generated {
   /** Distractors amb l'explicació de per què són incorrectes. Calen almenys 3 de vàlids i diferents. */
   wrong: ReadonlyArray<readonly [OptionValue, string]>;
   concept?: string;
+  formula?: string;
   steps?: readonly string[];
 }
 
@@ -43,6 +44,7 @@ export interface Question {
   options: readonly Option[];
   correctIndex: number;
   concept: string;
+  formula: string;
   steps: readonly string[];
 }
 
@@ -56,12 +58,12 @@ function optionKey(v: OptionValue): string {
   return isEntry(v) ? `A:${entryKey(v)}` : `T:${v.trim().toLowerCase()}`;
 }
 
-function usesKnownAccounts(v: OptionValue, catalog?: AccountCatalog): boolean {
+function usesKnownAccounts(v: OptionValue, catalog?: AccountNames): boolean {
   if (!catalog || !isEntry(v)) return true;
-  return [...v.debit, ...v.credit].every((l) => catalog.has(l.account));
+  return [...v.debit, ...v.credit].every((l) => l.name !== undefined || catalog.has(l.account));
 }
 
-function validOption(v: OptionValue, catalog?: AccountCatalog): boolean {
+function validOption(v: OptionValue, catalog?: AccountNames): boolean {
   if (isEntry(v)) return hasPositiveAmounts(v) && usesKnownAccounts(v, catalog);
   return v.trim().length > 0;
 }
@@ -76,7 +78,7 @@ function validOption(v: OptionValue, catalog?: AccountCatalog): boolean {
 export function buildQuestion(
   tpl: Template,
   seed: number,
-  catalog?: AccountCatalog,
+  catalog?: AccountNames,
 ): Question | null {
   if (!Number.isInteger(seed) || seed < 0 || seed > MAX_SEED) return null;
   for (let attempt = 0; attempt < MAX_TRIES; attempt++) {
@@ -117,6 +119,7 @@ export function buildQuestion(
       options,
       correctIndex: options.findIndex((o) => o.correct),
       concept: g.concept ?? "",
+      formula: g.formula ?? "",
       steps: g.steps ?? [],
     };
   }
@@ -140,7 +143,7 @@ export interface Bank {
   question: (id: string) => Question | null;
 }
 
-export function createBank(templates: readonly Template[], catalog?: AccountCatalog): Bank {
+export function createBank(templates: readonly Template[], catalog?: AccountNames): Bank {
   const byId = new Map<string, Template>();
   for (const t of templates) {
     if (!/^[a-z0-9_]{1,80}$/.test(t.id)) throw new Error(`Id de plantilla invàlid: "${t.id}"`);
@@ -163,7 +166,7 @@ export function createBank(templates: readonly Template[], catalog?: AccountCata
 export function failingSeeds(
   tpl: Template,
   seeds: Iterable<number>,
-  catalog?: AccountCatalog,
+  catalog?: AccountNames,
 ): number[] {
   const bad: number[] = [];
   for (const s of seeds) if (!buildQuestion(tpl, s, catalog)) bad.push(s);

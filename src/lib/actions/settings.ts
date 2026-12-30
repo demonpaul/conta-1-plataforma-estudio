@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { tryReadSupabaseEnv } from "@/lib/db/env";
 import { createSupabaseServer } from "@/lib/db/server";
+import { SUBJECTS } from "@/lib/subjects";
 
 async function session() {
   if (!tryReadSupabaseEnv()) return null;
@@ -78,7 +79,9 @@ export async function deleteMyProgress(confirmation: string): Promise<SettingsRe
   ]);
   if (results.some((r) => r.error))
     return { ok: false, message: "No s'ha pogut esborrar tot el progrés." };
-  revalidatePath("/estadistiques");
-  revalidatePath("/fallades");
+  for (const { path } of Object.values(SUBJECTS)) {
+    revalidatePath(`${path}/estadistiques`);
+    revalidatePath(`${path}/fallades`);
+  }
   return { ok: true };
 }

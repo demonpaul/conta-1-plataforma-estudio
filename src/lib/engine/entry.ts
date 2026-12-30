@@ -1,10 +1,12 @@
-import { type AccountCatalog, accountLabel } from "./accounts";
+import { type AccountNames, accountLabel } from "./accounts";
 import { formatAmount, round2, sameAmount } from "./money";
 
 /** Una línia d'assentament: import i codi de compte. */
 export interface Line {
   amount: number;
   account: string;
+  /** Nom a mida, quan l'enunciat ha de distingir dues partides del mateix compte. */
+  name?: string;
 }
 
 /** Assentament: línies del Deure i de l'Haver. */
@@ -41,7 +43,7 @@ export function entryKey(e: Entry): string {
 }
 
 /** Text en el format de l'examen: "1.000 Mercaderies (300) a Proveïdors (400) 1.000". */
-export function entryText(catalog: AccountCatalog, e: Entry): string {
+export function entryText(catalog: AccountNames, e: Entry): string {
   const rows: string[] = [];
   const n = Math.max(e.debit.length, e.credit.length);
   for (let i = 0; i < n; i++) {

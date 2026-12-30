@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("es pot fer i lliurar un examen complet", async ({ page }) => {
-  await page.goto("/examen");
+  await page.goto("/comptabilitat-1/examen");
   await page.getByRole("button", { name: "Comença l'examen" }).click();
 
   // Part 1: respon les 20 preguntes amb la primera opció

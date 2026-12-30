@@ -157,3 +157,33 @@ body {
     line-height: 0.95;
   }
 }
+
+/* ─────────────── Apunts amb fórmules (MathML) ─────────────── */
+.prose-apunts {
+  /* Targetes de milers de píxels: el desenfocament hi seria molt car al mòbil. */
+  backdrop-filter: none;
+}
+.prose-apunts ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin-top: 0.5rem;
+}
+.prose-apunts ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+  margin-top: 0.5rem;
+}
+.prose-apunts li + li {
+  margin-top: 0.35rem;
+}
+.prose-apunts td {
+  padding: 0.25rem 0.75rem 0.25rem 0;
+  vertical-align: top;
+}
+.prose-apunts math[display="block"] {
+  display: block math;
+  margin: 0.75rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.25rem;
+}

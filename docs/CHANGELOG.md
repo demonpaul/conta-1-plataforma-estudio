@@ -1,5 +1,13 @@
 # Canvis
 
+## 0.8.0 · sense publicar
+
+- Diverses assignatures: la portada fa triar assignatura i després què s'hi vol fer. Comptabilitat I passa a `/comptabilitat-1/…`; les adreces antigues hi redirigeixen.
+- Comptabilitat II: 120 models en 16 temes (assentaments, càlculs i teoria), estudi amb fórmula i càlculs, simulacre de 60 preguntes amb el pes de cada tema a l'examen de 2024 (error −0,25), fallades, estadístiques i 34 apartats d'apunts.
+- Vídeos de teoria de Comptabilitat II: 5 episodis amb subtítols i capítols, a Teoria → Vídeos.
+- Correcció respecte del material original: els resultats de l'immobilitzat intangible van a 670/770 (no 672/772, que són d'inversions immobiliàries), i el distractor «764» passa a ser el 765 del PGC de 1990.
+- Estadístiques i fallades separades per assignatura, sense canvis a la base de dades.
+
 ## 0.7.0 · sense publicar
 
 - Teoria contínua: tots els temes en una sola pàgina amb pestanyes fixes per tema, barra de progrés de lectura i botó «Següent». Contingut ampliat (més variants i 20 exemples nous, tots validats).

@@ -6,10 +6,10 @@ test("sense sessió, la capçalera ofereix entrar i les pàgines personals ho de
   await page.goto("/");
   await expect(page.getByRole("link", { name: "Entra", exact: true })).toBeVisible();
 
-  await page.goto("/fallades");
+  await page.goto("/comptabilitat-1/fallades");
   await expect(page.getByText("per veure i practicar les teves fallades")).toBeVisible();
 
-  await page.goto("/estadistiques");
+  await page.goto("/comptabilitat-1/estadistiques");
   await expect(page.getByText("per veure les teves estadístiques")).toBeVisible();
 
   await page.goto("/entrar");
@@ -18,7 +18,7 @@ test("sense sessió, la capçalera ofereix entrar i les pàgines personals ho de
 });
 
 test("en acabar una ronda sense sessió avisa que no s'ha desat", async ({ page }) => {
-  await page.goto("/classificacio");
+  await page.goto("/comptabilitat-1/classificacio");
   for (let i = 0; i < 20; i++) {
     await page.getByRole("group", { name: "Classificació" }).getByRole("button").first().click();
     await page.getByRole("button", { name: /Següent|Veure el resultat/ }).click();

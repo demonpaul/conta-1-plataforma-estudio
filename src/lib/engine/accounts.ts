@@ -19,6 +19,9 @@ export interface Account {
   note?: string;
 }
 
+/** El mínim que cal d'un quadre de comptes: saber si un codi existeix i com es diu. */
+export type AccountNames = ReadonlyMap<string, { readonly code: string; readonly name: string }>;
+
 export type AccountCatalog = ReadonlyMap<string, Account>;
 
 /** Crea un catàleg i comprova que no hi hagi codis repetits ni buits. */
@@ -34,7 +37,7 @@ export function createCatalog(accounts: readonly Account[]): AccountCatalog {
 }
 
 /** "Bancs c/c (572)", com a l'examen. */
-export function accountLabel(catalog: AccountCatalog, code: string): string {
+export function accountLabel(catalog: AccountNames, code: string): string {
   const acc = catalog.get(code);
   if (!acc) throw new Error(`Compte desconegut: ${code}`);
   return `${acc.name} (${acc.code})`;
