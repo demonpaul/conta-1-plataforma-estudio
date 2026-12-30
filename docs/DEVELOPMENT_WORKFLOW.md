@@ -16,3 +16,10 @@ Abans de qualsevol d'aquests canvis cal l'aprovació explícita de la propietàr
 - Canvis d'esquema o migracions destructives
 - Esborrament de dades
 - Publicació a producció per primera vegada
+
+## Desplegament
+
+- Projecte Vercel `conta-1-plataforma-estudio`, connectat a aquest repositori. Branca de producció: `main`.
+- Cada PR genera una previsualització; cada fusió a `main` es publica a producció.
+- Variables (Vercel → Settings → Environment Variables): `NEXT_PUBLIC_SUPABASE_URL` i `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Totes dues són públiques per disseny.
+- Projecte Supabase `uyvzftepezrucoqsjlfi` (regió eu-west-3, pla gratuït). Es pausa després d'una setmana sense ús; es reactiva des del tauler sense perdre dades.
