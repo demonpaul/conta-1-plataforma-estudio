@@ -4,7 +4,7 @@ test("la pàgina d'inici carrega en català", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle(/Comptabilitat I/);
   await expect(page.locator("html")).toHaveAttribute("lang", "ca");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Comptabilitat I");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Plataforma d");
 });
 
 test("envia les capçaleres de seguretat", async ({ request }) => {
