@@ -1,6 +1,14 @@
 # Canvis
 
-## 0.5.0 · sense publicar
+## 0.6.0 · sense publicar
+
+- Inici de sessió amb enllaç al correu (Supabase Auth, sense contrasenya) i botó per sortir.
+- Es desen les sessions d'estudi, les rondes de classificació i els exàmens; el servidor recalcula sempre la correcció a partir de les llavors.
+- Fallades: models fallats pendents de dominar (3 encerts seguits per treure'ls), per practicar amb xifres noves.
+- Estadístiques i historial: exàmens fets, nota mitjana, encert de classificació, encert per tema i llista d'intents.
+- L'app funciona igual sense configuració de Supabase (proves locals): simplement no desa.
+
+## 0.5.0
 
 - Simulacre d'examen: 20 assentaments, 20 comptes per classificar i un exercici de saldos, PyG i balanç amb 6 imports. Nota sobre 10 (34 % / 33 % / 33 %), correcció de cada part i explicació de com es calcula cada total.
 - L'exercici de PyG i balanç es genera nou cada vegada i sempre quadra (balanç de comprovació i actiu = PN + passiu).

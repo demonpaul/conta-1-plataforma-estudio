@@ -27,3 +27,14 @@ export function readSupabaseEnv(
   }
   return parsed.data;
 }
+
+/** Com `readSupabaseEnv`, però retorna null si falta la configuració (l'app funciona sense desar). */
+export function tryReadSupabaseEnv(
+  source?: Record<string, string | undefined>,
+): SupabaseEnv | null {
+  try {
+    return source ? readSupabaseEnv(source) : readSupabaseEnv();
+  } catch {
+    return null;
+  }
+}

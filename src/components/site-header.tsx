@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import { UserMenu } from "./user-menu";
 import { NAV } from "./nav";
 
 export function SiteHeader() {
@@ -30,6 +32,11 @@ export function SiteHeader() {
             ),
           )}
         </nav>
+        <div className="ml-auto">
+          <Suspense fallback={<span className="text-sm text-muted">…</span>}>
+            <UserMenu />
+          </Suspense>
+        </div>
       </div>
     </header>
   );

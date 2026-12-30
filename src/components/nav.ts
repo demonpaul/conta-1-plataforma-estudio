@@ -9,7 +9,7 @@ export const NAV: readonly NavItem[] = [
   { href: "/classificacio", label: "Classificació", ready: true },
   { href: "/estudi", label: "Estudi", ready: true },
   { href: "/examen", label: "Examen", ready: true },
-  { href: "/fallades", label: "Fallades", ready: false },
+  { href: "/fallades", label: "Fallades", ready: true },
   { href: "/teoria", label: "Teoria", ready: false },
-  { href: "/estadistiques", label: "Estadístiques", ready: false },
+  { href: "/estadistiques", label: "Estadístiques", ready: true },
 ];

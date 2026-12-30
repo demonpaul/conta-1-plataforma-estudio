@@ -2,9 +2,11 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { EntryView } from "@/components/entry-view";
+import { SaveStatus } from "@/components/save-status";
+import { saveStudySession } from "@/lib/actions/save";
 import { bank, templates } from "@/lib/content/bank";
 import { TEMES } from "@/lib/content/temes";
-import { type Question, createRng } from "@/lib/engine";
+import { type Question, createRng, randInt, shuffle } from "@/lib/engine";
 import { pickQuestionIds } from "@/lib/study";
 
 const LETTERS = ["A", "B", "C", "D"] as const;
@@ -21,7 +23,14 @@ interface Answered {
   chosen: number;
 }
 
-export function StudySession() {
+export function StudySession({
+  mode = "estudi",
+  templateIds,
+}: {
+  mode?: "estudi" | "falladas";
+  /** Si es dona, es practiquen aquests models (fallades) i no es demana tema. */
+  templateIds?: readonly string[];
+}) {
   const counts = useMemo(() => {
     const m = new Map<number, number>();
     for (const t of templates) m.set(t.tema, (m.get(t.tema) ?? 0) + 1);
@@ -32,6 +41,7 @@ export function StudySession() {
   const [questions, setQuestions] = useState<Question[] | null>(null);
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Answered[]>([]);
+  const [startedAt, setStartedAt] = useState("");
 
   const toggle = (n: number) =>
     setSelected((s) =>
@@ -39,12 +49,28 @@ export function StudySession() {
     );
 
   const start = () => {
-    const ids = pickQuestionIds(templates, selected, size, createRng(newSeed()));
+    const rng = createRng(newSeed());
+    const ids = templateIds
+      ? shuffle(rng, templateIds)
+          .slice(0, 30)
+          .map((t) => `${t}#${randInt(rng, 0, 0x7fffffff)}`)
+      : pickQuestionIds(templates, selected, size, rng);
     const qs = ids.map((id) => bank.question(id)).filter((q): q is Question => q !== null);
     setQuestions(qs);
     setIndex(0);
     setAnswers([]);
+    setStartedAt(new Date().toISOString());
   };
+
+  const save = useCallback(
+    () =>
+      saveStudySession({
+        mode,
+        startedAt,
+        answers: answers.map((a) => ({ id: a.question.id, chosen: a.chosen })),
+      }),
+    [mode, startedAt, answers],
+  );
 
   const q = questions?.[index];
   const current = answers[index];
@@ -76,6 +102,25 @@ export function StudySession() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [q, current, choose, next]);
+
+  // ── Fallades: no es tria tema
+  if (!questions && templateIds) {
+    return (
+      <div>
+        <p className="text-sm">
+          Tens <strong>{templateIds.length}</strong> models pendents de dominar. Cada pregunta surt
+          amb xifres noves.
+        </p>
+        <button
+          type="button"
+          onClick={start}
+          className="mt-4 rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background"
+        >
+          Practica les fallades
+        </button>
+      </div>
+    );
+  }
 
   // ── Tria de temes
   if (!questions) {
@@ -173,7 +218,8 @@ export function StudySession() {
     const wrong = answers.filter((a) => a.chosen !== a.question.correctIndex);
     return (
       <section data-testid="resultat">
-        <p className="text-sm text-muted">Resultat</p>
+        {answers.length > 0 && <SaveStatus save={save} />}
+        <p className="mt-2 text-sm text-muted">Resultat</p>
         <p className="mt-1 text-5xl font-semibold tracking-tight">
           {ok}/{answers.length}
           <span className="ml-3 text-2xl text-muted">
@@ -222,15 +268,17 @@ export function StudySession() {
             onClick={start}
             className="rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background"
           >
-            Una altra ronda dels mateixos temes
+            {templateIds ? "Una altra ronda de fallades" : "Una altra ronda dels mateixos temes"}
           </button>
-          <button
-            type="button"
-            onClick={() => setQuestions(null)}
-            className="rounded-lg border border-line px-4 py-2 text-sm font-medium hover:border-foreground"
-          >
-            Canvia de temes
-          </button>
+          {!templateIds && (
+            <button
+              type="button"
+              onClick={() => setQuestions(null)}
+              className="rounded-lg border border-line px-4 py-2 text-sm font-medium hover:border-foreground"
+            >
+              Canvia de temes
+            </button>
+          )}
         </div>
       </section>
     );

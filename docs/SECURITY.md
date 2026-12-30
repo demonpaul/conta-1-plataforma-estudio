@@ -10,6 +10,12 @@
 - **Dependències:** Dependabot setmanal i `pnpm audit` a la CI.
 - **Dades personals:** només el correu i el progrés d'estudi; s'oferirà exportar i esborrar el compte.
 
+## Autenticació i desament
+
+- Enllaç màgic de Supabase Auth (PKCE). La sessió viu en galetes `httpOnly` i el proxy (`src/proxy.ts`) la renova.
+- Les Server Actions de `src/lib/actions/save.ts` validen l'entrada amb Zod, identifiquen l'usuari amb `getClaims()` (mai amb el que envia el navegador) i **recalculen la correcció al servidor** regenerant cada pregunta, o l'examen sencer, a partir de la llavor.
+- Les redireccions després d'entrar només accepten camins interns (`safeNext`).
+
 ## Model d'amenaces
 
 | Amenaça                                  | Mitigació                                                     |
