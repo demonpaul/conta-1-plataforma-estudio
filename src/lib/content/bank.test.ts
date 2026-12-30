@@ -16,3 +16,12 @@ describe("banc de Comptabilitat I", () => {
     },
   );
 });
+
+describe("cobertura del temari", () => {
+  it("cada tema té almenys dues plantilles", async () => {
+    const { TEMES } = await import("./temes");
+    for (const t of TEMES) {
+      expect(templates.filter((x) => x.tema === t.n).length, t.title).toBeGreaterThanOrEqual(2);
+    }
+  });
+});

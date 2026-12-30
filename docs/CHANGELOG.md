@@ -1,6 +1,12 @@
 # Canvis
 
-## 0.3.0 · sense publicar
+## 0.4.0 · sense publicar
+
+- Assentaments per temes: 34 models en 10 temes (els 27 models del dossier agrupats), amb xifres noves a cada pregunta, 4 opcions en format d'examen i explicació de cada opció.
+- Mode estudi amb tria de temes i nombre de preguntes, resultat per tema i repàs de les fallades.
+- Format mòbil dels assentaments en columna.
+
+## 0.3.0
 
 - Pràctica de classificació de comptes (A, P, PN, I, G): 171 comptes del PGC en català, ronda nova cada vegada que s'hi entra, correcció immediata amb explicació, comptes correctors marcats «en negatiu», resum per classe i dreceres de teclat.
 - Capçalera de navegació i pàgina d'inici.

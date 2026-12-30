@@ -12,9 +12,9 @@ const SECTIONS = [
   {
     href: "/estudi",
     title: "Assentaments per temes",
-    text: "Tria el tema i practica els assentaments amb correcció i explicació.",
-    tag: "Aviat",
-    ready: false,
+    text: "Tria els temes i practica els assentaments amb correcció i explicació de cada opció.",
+    tag: "10 temes",
+    ready: true,
   },
   {
     href: "/examen",
