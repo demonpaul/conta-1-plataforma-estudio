@@ -28,7 +28,10 @@ const SECTIONS = [
 export default function Home() {
   return (
     <main className="mx-auto w-full max-w-5xl px-4 py-10">
-      <h1 className="text-3xl font-semibold tracking-tight">Plataforma Garnier</h1>
+      <h1 className="font-display text-5xl uppercase leading-none tracking-wide sm:text-6xl">
+        Plataforma <span className="text-accent-display">Garnier</span>
+      </h1>
+      <div className="mt-2 h-2 w-48 -rotate-1 rounded-full bg-accent" aria-hidden />
       <p className="mt-2 max-w-2xl text-muted">
         Practica el que entra a l&apos;examen de Comptabilitat I: assentaments, classificació del
         quadre de comptes i PyG i balanç.

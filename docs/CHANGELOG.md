@@ -3,6 +3,7 @@
 ## 0.6.0 · sense publicar
 
 - Teoria: resum dels 10 temes, mètode de classificació amb taula de comptes trampa, estructura de la PyG i el balanç, assentaments d'exemple en format d'examen (tots validats: quadren i fan servir comptes del quadre).
+- Nom «Plataforma Garnier», icona «PG», imatge per compartir i color de marca groc.
 
 - Inici de sessió amb enllaç al correu (Supabase Auth, sense contrasenya) i botó per sortir.
 - Es desen les sessions d'estudi, les rondes de classificació i els exàmens; el servidor recalcula sempre la correcció a partir de les llavors.
