@@ -1,10 +1,74 @@
+import Link from "next/link";
+import { ACCOUNTS } from "@/lib/content/accounts";
+
+const SECTIONS = [
+  {
+    href: "/classificacio",
+    title: "Classificació de comptes",
+    text: `Classifica comptes del quadre com a actiu, passiu, patrimoni net, ingrés o despesa. ${ACCOUNTS.length} comptes, ronda nova cada vegada que hi entres.`,
+    tag: "33 % de l'examen",
+    ready: true,
+  },
+  {
+    href: "/estudi",
+    title: "Assentaments per temes",
+    text: "Tria el tema i practica els assentaments amb correcció i explicació.",
+    tag: "Aviat",
+    ready: false,
+  },
+  {
+    href: "/examen",
+    title: "Simulacre d'examen",
+    text: "Assentaments, classificació i PyG i balanç, com a l'examen.",
+    tag: "Aviat",
+    ready: false,
+  },
+];
+
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center gap-4 px-6 py-24">
-      <h1 className="text-3xl font-semibold tracking-tight">
-        Comptabilitat I · Plataforma d&apos;estudi
-      </h1>
-      <p className="text-lg text-zinc-600 dark:text-zinc-400">En construcció.</p>
+    <main className="mx-auto w-full max-w-5xl px-4 py-10">
+      <h1 className="text-3xl font-semibold tracking-tight">Plataforma d&apos;estudi</h1>
+      <p className="mt-2 max-w-2xl text-muted">
+        Practica el que entra a l&apos;examen de Comptabilitat I: assentaments, classificació del
+        quadre de comptes i PyG i balanç.
+      </p>
+      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {SECTIONS.map((s) => {
+          const body = (
+            <>
+              <span
+                className={`inline-block rounded-full px-2 py-0.5 text-xs font-medium ${
+                  s.ready ? "bg-accent text-accent-ink" : "bg-surface text-muted"
+                }`}
+              >
+                {s.tag}
+              </span>
+              <h2 className="mt-3 text-lg font-semibold">{s.title}</h2>
+              <p className="mt-1 text-sm text-muted">{s.text}</p>
+            </>
+          );
+          return (
+            <li key={s.href}>
+              {s.ready ? (
+                <Link
+                  href={s.href}
+                  className="block h-full rounded-xl border border-line p-5 transition hover:border-foreground"
+                >
+                  {body}
+                </Link>
+              ) : (
+                <div
+                  className="block h-full rounded-xl border border-dashed border-line p-5 opacity-70"
+                  aria-disabled="true"
+                >
+                  {body}
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
     </main>
   );
 }

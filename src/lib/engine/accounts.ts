@@ -8,8 +8,15 @@ export interface Account {
   code: string;
   /** Nom tal com surt a l'examen. */
   name: string;
-  /** Classificació de la partida. Algunes correctores (amortització acumulada, deteriorament) són A amb signe negatiu. */
+  /** Classificació de la partida. */
   cls: AccountClass;
+  /**
+   * Compte corrector: resta dins de la seva massa (amortització acumulada i deterioraments, A en negatiu;
+   * accions pròpies o resultats negatius, PN en negatiu; descomptes i devolucions, menys despesa o menys ingrés).
+   */
+  contra?: boolean;
+  /** Pista breu que s'ensenya en corregir (sobretot per als comptes trampa). */
+  note?: string;
 }
 
 export type AccountCatalog = ReadonlyMap<string, Account>;

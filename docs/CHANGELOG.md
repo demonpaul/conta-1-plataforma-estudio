@@ -1,6 +1,11 @@
 # Canvis
 
-## 0.2.0 · sense publicar
+## 0.3.0 · sense publicar
+
+- Pràctica de classificació de comptes (A, P, PN, I, G): 171 comptes del PGC en català, ronda nova cada vegada que s'hi entra, correcció immediata amb explicació, comptes correctors marcats «en negatiu», resum per classe i dreceres de teclat.
+- Capçalera de navegació i pàgina d'inici.
+
+## 0.2.0
 
 - Motor de preguntes en TypeScript: catàleg de comptes amb classificació, assentaments, format d'imports, construcció i validació de preguntes, regeneració per id.
 - Banc de contingut buit amb validació automàtica de cada plantilla (300 llavors).
