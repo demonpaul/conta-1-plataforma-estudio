@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { EntryView } from "@/components/entry-view";
+import { SaveStatus } from "@/components/save-status";
+import { saveExam } from "@/lib/actions/save";
 import { ACCOUNTS, CLASS_LABEL, catalog } from "@/lib/content/accounts";
 import { bank } from "@/lib/content/bank";
 import { TEMES } from "@/lib/content/temes";
@@ -43,17 +45,20 @@ function useElapsed(running: boolean) {
 
 export function ExamSession() {
   const [exam, setExam] = useState<Exam | null>(null);
+  const [meta, setMeta] = useState({ seed: 0, startedAt: "" });
   const [answers, setAnswers] = useState<ExamAnswers>({ entries: [], classification: [], pyg: {} });
   const [raw, setRaw] = useState<Partial<Record<PygKey, string>>>({});
   const [result, setResult] = useState<ExamResult | null>(null);
 
   const start = () => {
+    const seed = newSeed();
+    setMeta({ seed, startedAt: new Date().toISOString() });
     setExam(
       buildExam(
         bank,
         ACCOUNTS,
         TEMES.map((t) => t.n),
-        createRng(newSeed()),
+        createRng(seed),
       ),
     );
     setAnswers({ entries: [], classification: [], pyg: {} });
@@ -108,7 +113,9 @@ export function ExamSession() {
   }
 
   if (result) {
-    return <ExamReview exam={exam} answers={answers} result={result} onRestart={start} />;
+    return (
+      <ExamReview exam={exam} answers={answers} result={result} onRestart={start} meta={meta} />
+    );
   }
 
   return (
@@ -439,12 +446,25 @@ function ExamReview({
   answers,
   result,
   onRestart,
+  meta,
 }: {
   exam: Exam;
   answers: ExamAnswers;
   result: ExamResult;
   onRestart: () => void;
+  meta: { seed: number; startedAt: string };
 }) {
+  const save = useCallback(
+    () =>
+      saveExam({
+        seed: meta.seed,
+        startedAt: meta.startedAt,
+        entries: exam.entries.map((_, i) => answers.entries[i] ?? null),
+        classification: exam.classification.map((_, i) => answers.classification[i] ?? null),
+        pyg: Object.fromEntries(PYG_QUESTIONS.map(({ key }) => [key, answers.pyg[key] ?? null])),
+      }),
+    [meta, exam, answers],
+  );
   const wrongEntries = useMemo(
     () =>
       exam.entries
@@ -458,7 +478,8 @@ function ExamReview({
 
   return (
     <section data-testid="resultat">
-      <p className="text-sm text-muted">Nota de l&apos;examen</p>
+      <SaveStatus save={save} />
+      <p className="mt-2 text-sm text-muted">Nota de l&apos;examen</p>
       <p className="mt-1 text-6xl font-semibold tracking-tight tabular-nums">
         {result.grade.toFixed(2).replace(".", ",")}
       </p>

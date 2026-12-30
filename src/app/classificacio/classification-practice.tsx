@@ -9,6 +9,8 @@ import {
   grade,
   summarize,
 } from "@/lib/classification";
+import { SaveStatus } from "@/components/save-status";
+import { saveClassificationRun } from "@/lib/actions/save";
 import { ACCOUNT_CLASSES, type Account, type AccountClass, createRng } from "@/lib/engine";
 
 const LABELS: Record<AccountClass, string> = {
@@ -43,12 +45,14 @@ export function ClassificationPractice({ accounts }: { accounts: readonly Accoun
   const [round, setRound] = useState<ClassificationItem[] | null>(null);
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<ClassificationAnswer[]>([]);
+  const [startedAt, setStartedAt] = useState("");
 
   const start = useCallback(
     (n: number) => {
       setRound(buildRound(accounts, n === 0 ? accounts.length : n, createRng(newSeed())));
       setIndex(0);
       setAnswers([]);
+      setStartedAt(new Date().toISOString());
     },
     [accounts],
   );
@@ -104,6 +108,7 @@ export function ClassificationPractice({ accounts }: { accounts: readonly Accoun
         answers={answers}
         byCode={byCode}
         onRestart={() => start(size)}
+        startedAt={startedAt}
         size={size}
         setSize={setSize}
       />
@@ -231,7 +236,9 @@ function Results({
   onRestart,
   size,
   setSize,
+  startedAt,
 }: {
+  startedAt: string;
   answers: readonly ClassificationAnswer[];
   byCode: ReadonlyMap<string, Account>;
   onRestart: () => void;
@@ -240,8 +247,17 @@ function Results({
 }) {
   const s = summarize(answers, byCode);
   const mistakes = answers.filter((a) => !a.correct);
+  const save = useCallback(
+    () =>
+      saveClassificationRun({
+        startedAt,
+        answers: answers.map((a) => ({ code: a.code, chosen: a.chosen })),
+      }),
+    [startedAt, answers],
+  );
   return (
     <section data-testid="resultat">
+      <SaveStatus save={save} />
       <p className="text-sm text-muted">Resultat de la ronda</p>
       <p className="mt-1 text-5xl font-semibold tracking-tight">
         {s.correct}/{s.total}
