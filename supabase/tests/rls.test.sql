@@ -99,4 +99,10 @@ do $$ begin
   assert (select count(*) from public.classification_runs) = 0, 'cascada a classification_runs';
 end $$;
 
+-- La funció del trigger no es pot cridar des de l'API
+do $$ begin
+  assert not has_function_privilege('anon', 'public.handle_new_user()', 'execute'), 'anon no pot executar handle_new_user';
+  assert not has_function_privilege('authenticated', 'public.handle_new_user()', 'execute'), 'authenticated no pot executar handle_new_user';
+end $$;
+
 \echo 'RLS: totes les proves superades'
