@@ -19,9 +19,9 @@ const SECTIONS = [
   {
     href: "/examen",
     title: "Simulacre d'examen",
-    text: "Assentaments, classificació i PyG i balanç, com a l'examen.",
-    tag: "Aviat",
-    ready: false,
+    text: "Assentaments, classificació i PyG i balanç, com a l'examen, amb nota sobre 10 i correcció.",
+    tag: "Examen complet",
+    ready: true,
   },
 ];
 
