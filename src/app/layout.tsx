@@ -14,11 +14,12 @@ export const viewport: Viewport = { themeColor: "#0b0b0c" };
 export const metadata: Metadata = {
   metadataBase: new URL("https://conta-1-plataforma-estudio.vercel.app"),
   title: {
-    default: "Plataforma Garnier · Comptabilitat I i II",
+    default: "Plataforma Garnier · Comptabilitat i Estadística",
     template: "%s · Plataforma Garnier",
   },
   applicationName: "Plataforma Garnier",
-  description: "Pràctica, simulacres d'examen, teoria i vídeos de Comptabilitat I i II.",
+  description:
+    "Pràctica, simulacres d'examen, teoria i vídeos de Comptabilitat I i II i Estadística I.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

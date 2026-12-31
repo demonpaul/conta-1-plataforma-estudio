@@ -1,6 +1,11 @@
 # Canvis
 
-## 0.8.0 · sense publicar
+## 0.9.0 · sense publicar
+
+- Estadística I: 7 temes amb problemes de xifres noves (taules, tija i fulles i diagrames de caixa dibuixats), simulacre de 18 preguntes (error −0,33), apunts amb la taula N(0, 1), fallades i progrés.
+- Exàmens anteriors d'Estadística I: gener 2013, juliol 2014 i gener 2015, amb l'enunciat reescrit i explicació de cada opció.
+
+## 0.8.0 · 2026-12-31
 
 - Diverses assignatures: la portada fa triar assignatura i després què s'hi vol fer. Comptabilitat I passa a `/comptabilitat-1/…`; les adreces antigues hi redirigeixen.
 - Comptabilitat II: 120 models en 16 temes (assentaments, càlculs i teoria), estudi amb fórmula i càlculs, simulacre de 60 preguntes amb el pes de cada tema a l'examen de 2024 (error −0,25), fallades, estadístiques i 34 apartats d'apunts.

@@ -1,0 +1,1107 @@
+[
+  {
+    "slug": "que-estudia-la-estadistica",
+    "title": "Qué estudia la Estadística",
+    "tema": 1,
+    "part": "Temario",
+    "blocks": [
+      {
+        "k": "p",
+        "html": "La Estadística estudia fenómenos <b>aleatorios</b>: se pueden repetir en las mismas condiciones, no sabemos qué resultado saldrá, pero sí conocemos todos los posibles. Si el resultado se conoce de antemano (la cuota de una hipoteca a tipo fijo), el fenómeno es <b>determinista</b> y queda fuera."
+      },
+      {
+        "k": "h3",
+        "html": "Población y muestra"
+      },
+      {
+        "k": "table",
+        "head": ["", "Población", "Muestra"],
+        "rows": [
+          [
+            "Qué es",
+            "Todos los elementos que interesan",
+            "Una parte representativa, de tamaño <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi></mrow><annotation encoding=\"application/x-tex\">n</annotation></semantics></math>"
+          ],
+          [
+            "Sus medidas",
+            "Parámetros: <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>μ</mi></mrow><annotation encoding=\"application/x-tex\">\\mu</annotation></semantics></math>, <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding=\"application/x-tex\">\\sigma^2</annotation></semantics></math>",
+            "Estadísticos: <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mover accent=\"true\"><mi>x</mi><mo>ˉ</mo></mover></mrow><annotation encoding=\"application/x-tex\">\\bar{x}</annotation></semantics></math>, <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>S</mi><mn>2</mn></msup></mrow><annotation encoding=\"application/x-tex\">S^2</annotation></semantics></math>"
+          ],
+          ["Se conocen", "Casi nunca", "Se calculan con los datos"]
+        ]
+      },
+      {
+        "k": "p",
+        "html": "La <b>estadística descriptiva</b> resume la muestra (temas 2 a 4). La <b>inferencia</b> extiende las conclusiones a la población y se apoya en la probabilidad (temas 5 a 7)."
+      },
+      {
+        "k": "h3",
+        "html": "Tipos de variable"
+      },
+      {
+        "k": "table",
+        "head": ["Tipo", "Cómo se reconoce", "Ejemplos"],
+        "rows": [
+          [
+            "Cualitativa nominal",
+            "Categorías sin orden",
+            "Sector, tipo de contrato, código postal"
+          ],
+          [
+            "Cualitativa ordinal",
+            "Categorías con orden",
+            "Nivel de estudios, satisfacción de 1 a 5"
+          ],
+          ["Cuantitativa discreta", "Se cuenta", "Número de hijos, de averías"],
+          ["Cuantitativa continua", "Se mide", "Tiempo, peso, renta"]
+        ]
+      },
+      {
+        "k": "box",
+        "tone": "ojo",
+        "t": "Ojo con esto",
+        "html": "<ul><li>Codificar con números no convierte una variable en cuantitativa: «0 baja, 1 media, 2 alta» sigue siendo <b>ordinal</b>.</li><li>No tiene sentido calcular la media de una variable cualitativa.</li><li>«Número de…» casi siempre es discreta.</li></ul>"
+      }
+    ]
+  },
+  {
+    "slug": "frecuencias-y-graficos",
+    "title": "Frecuencias y gráficos",
+    "tema": 2,
+    "part": "Temario",
+    "blocks": [
+      {
+        "k": "box",
+        "tone": "formula",
+        "t": "Frecuencias",
+        "html": "<ul><li>Absoluta <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>n</mi><mi>i</mi></msub></mrow><annotation encoding=\"application/x-tex\">n_i</annotation></semantics></math> y relativa <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>f</mi><mi>i</mi></msub><mo>=</mo><msub><mi>n</mi><mi>i</mi></msub><mi mathvariant=\"normal\">/</mi><mi>n</mi></mrow><annotation encoding=\"application/x-tex\">f_i = n_i/n</annotation></semantics></math>.</li><li>Acumuladas: <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>N</mi><mi>i</mi></msub><mo>=</mo><msub><mi>n</mi><mn>1</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>n</mi><mi>i</mi></msub></mrow><annotation encoding=\"application/x-tex\">N_i = n_1+\\dots+n_i</annotation></semantics></math> y <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>F</mi><mi>i</mi></msub><mo>=</mo><msub><mi>N</mi><mi>i</mi></msub><mi mathvariant=\"normal\">/</mi><mi>n</mi></mrow><annotation encoding=\"application/x-tex\">F_i = N_i/n</annotation></semantics></math>.</li></ul>"
+      },
+      {
+        "k": "h3",
+        "html": "Cómo contar"
+      },
+      {
+        "k": "table",
+        "head": ["Te piden", "Se calcula"],
+        "rows": [
+          [
+            "Como máximo <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi></mrow><annotation encoding=\"application/x-tex\">x</annotation></semantics></math>",
+            "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>N</mi><mi>i</mi></msub></mrow><annotation encoding=\"application/x-tex\">N_i</annotation></semantics></math> del propio <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi></mrow><annotation encoding=\"application/x-tex\">x</annotation></semantics></math>"
+          ],
+          [
+            "Menos de <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi></mrow><annotation encoding=\"application/x-tex\">x</annotation></semantics></math>",
+            "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>N</mi></mrow><annotation encoding=\"application/x-tex\">N</annotation></semantics></math> del valor anterior"
+          ],
+          [
+            "Más de <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi></mrow><annotation encoding=\"application/x-tex\">x</annotation></semantics></math>",
+            "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi><mo>−</mo><msub><mi>N</mi><mi>i</mi></msub></mrow><annotation encoding=\"application/x-tex\">n - N_i</annotation></semantics></math>"
+          ],
+          [
+            "Al menos <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi></mrow><annotation encoding=\"application/x-tex\">x</annotation></semantics></math>",
+            "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi><mo>−</mo><mi>N</mi></mrow><annotation encoding=\"application/x-tex\">n - N</annotation></semantics></math> del valor anterior"
+          ],
+          [
+            "Exactamente <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi></mrow><annotation encoding=\"application/x-tex\">x</annotation></semantics></math>",
+            "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>N</mi><mi>i</mi></msub><mo>−</mo><msub><mi>N</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding=\"application/x-tex\">N_i - N_{i-1}</annotation></semantics></math>"
+          ]
+        ]
+      },
+      {
+        "k": "h3",
+        "html": "Gráficos"
+      },
+      {
+        "k": "ul",
+        "items": [
+          "<b>Tallo y hojas.</b> Cada hoja es una observación. Mira la <b>unidad de hoja</b>: con unidad 100, «0 | 5» es 500. La columna de la izquierda (si aparece) son frecuencias acumuladas desde cada extremo; entre paréntesis, la de la fila de la mediana.",
+          "<b>Escalera.</b> Es el gráfico de <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>F</mi><mi>i</mi></msub></mrow><annotation encoding=\"application/x-tex\">F_i</annotation></semantics></math>: la frecuencia de un valor es la <b>altura del escalón</b>.",
+          "<b>Histograma.</b> El <b>área</b> es la frecuencia. Con amplitudes distintas, la altura es la densidad.",
+          "<b>Sectores y barras.</b> Para variables cualitativas y discretas."
+        ]
+      },
+      {
+        "k": "box",
+        "tone": "formula",
+        "t": "Histograma",
+        "html": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mtext>altura</mtext><mi>i</mi></msub><mo>=</mo><mfrac><msub><mi>n</mi><mi>i</mi></msub><msub><mtext>amplitud</mtext><mi>i</mi></msub></mfrac></mrow><annotation encoding=\"application/x-tex\"> \\text{altura}_i = \\frac{n_i}{\\text{amplitud}_i} </annotation></semantics></math>El intervalo modal es el de mayor densidad."
+      },
+      {
+        "k": "box",
+        "tone": "nota",
+        "t": "Ejemplo · escalera",
+        "html": "En 400 días, <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>F</mi></mrow><annotation encoding=\"application/x-tex\">F</annotation></semantics></math> pasa de 0,2 a 0,4 en <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">x=4</annotation></semantics></math>. Días con exactamente 4: <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">(</mo><mn>0,4</mn><mo>−</mo><mn>0,2</mn><mo stretchy=\"false\">)</mo><mo>⋅</mo><mn>400</mn><mo>=</mo><mn>80</mn></mrow><annotation encoding=\"application/x-tex\">(0{,}4-0{,}2)\\cdot 400 = 80</annotation></semantics></math>."
+      },
+      {
+        "k": "box",
+        "tone": "ojo",
+        "t": "Ojo con esto",
+        "html": "<ul><li>«Como máximo» incluye el valor; «menos de», no.</li><li>Un decil o un percentil es un <b>valor de la variable</b>, no un número de personas.</li></ul>"
+      }
+    ]
+  },
+  {
+    "slug": "medidas-de-posicion",
+    "title": "Medidas de posición",
+    "tema": 3,
+    "part": "Temario",
+    "blocks": [
+      {
+        "k": "box",
+        "tone": "formula",
+        "t": "Media",
+        "html": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mover accent=\"true\"><mi>x</mi><mo>ˉ</mo></mover><mo>=</mo><mfrac><mrow><mo>∑</mo><msub><mi>x</mi><mi>i</mi></msub><msub><mi>n</mi><mi>i</mi></msub></mrow><mi>n</mi></mfrac><mspace width=\"2em\"/><msub><mover accent=\"true\"><mi>x</mi><mo>ˉ</mo></mover><mrow><mi>p</mi><mi>o</mi><mi>n</mi><mi>d</mi></mrow></msub><mo>=</mo><mfrac><mrow><mo>∑</mo><msub><mi>w</mi><mi>i</mi></msub><msub><mi>x</mi><mi>i</mi></msub></mrow><mrow><mo>∑</mo><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow><annotation encoding=\"application/x-tex\"> \\bar{x} = \\frac{\\sum x_i n_i}{n} \\qquad \\bar{x}_{pond} = \\frac{\\sum w_i x_i}{\\sum w_i} </annotation></semantics></math>"
+      },
+      {
+        "k": "p",
+        "html": "Pondera siempre por aquello sobre lo que se aplica el dato: un descuento, por el <b>importe</b>; una media de grupos, por el <b>tamaño</b> de cada grupo."
+      },
+      {
+        "k": "box",
+        "tone": "nota",
+        "t": "Ejemplo · un grupo desconocido",
+        "html": "A tiene el 45 % de la población y renta 3.000; B, el 35 % y 6.000; la media total es 5.050. Entonces <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>5050</mn><mo>=</mo><mn>0,45</mn><mo>⋅</mo><mn>3000</mn><mo>+</mo><mn>0,35</mn><mo>⋅</mo><mn>6000</mn><mo>+</mo><mn>0,20</mn><mtext> </mtext><mi>x</mi></mrow><annotation encoding=\"application/x-tex\">5050 = 0{,}45\\cdot 3000 + 0{,}35\\cdot 6000 + 0{,}20\\,x</annotation></semantics></math> y <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>=</mo><mn>8000</mn></mrow><annotation encoding=\"application/x-tex\">x = 8000</annotation></semantics></math>. No hace falta saber cuánta gente hay."
+      },
+      {
+        "k": "h3",
+        "html": "Mediana y cuantiles"
+      },
+      {
+        "k": "p",
+        "html": "El cuantil de orden <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k</mi></mrow><annotation encoding=\"application/x-tex\">k</annotation></semantics></math> es el <b>primer valor con <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>N</mi><mi>i</mi></msub><mo>≥</mo><mi>k</mi><mo>⋅</mo><mi>n</mi></mrow><annotation encoding=\"application/x-tex\">N_i \\ge k\\cdot n</annotation></semantics></math></b>. La mediana es <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k</mi><mo>=</mo><mn>0,5</mn></mrow><annotation encoding=\"application/x-tex\">k=0{,}5</annotation></semantics></math>; los cuartiles, 0,25 y 0,75; el decil 1, 0,1."
+      },
+      {
+        "k": "box",
+        "tone": "formula",
+        "t": "En intervalos",
+        "html": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>Q</mi><mi>k</mi></msub><mo>=</mo><msub><mi>L</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mfrac><mrow><mi>k</mi><mtext> </mtext><mi>n</mi><mo>−</mo><msub><mi>N</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><msub><mi>n</mi><mi>i</mi></msub></mfrac><mtext> </mtext><msub><mi>a</mi><mi>i</mi></msub></mrow><annotation encoding=\"application/x-tex\"> Q_k = L_{i-1} + \\frac{k\\,n - N_{i-1}}{n_i}\\,a_i </annotation></semantics></math>"
+      },
+      {
+        "k": "h3",
+        "html": "Moda"
+      },
+      {
+        "k": "p",
+        "html": "Es el valor más frecuente. En intervalos, el de mayor densidad."
+      },
+      {
+        "k": "h3",
+        "html": "Posición relativa"
+      },
+      {
+        "k": "box",
+        "tone": "formula",
+        "t": "Puntuación tipificada",
+        "html": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Z</mi><mo>=</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mover accent=\"true\"><mi>x</mi><mo>ˉ</mo></mover></mrow><mi>S</mi></mfrac></mrow><annotation encoding=\"application/x-tex\"> Z = \\frac{x-\\bar{x}}{S} </annotation></semantics></math>Dice a cuántas desviaciones de la media está un dato."
+      },
+      {
+        "k": "box",
+        "tone": "ojo",
+        "t": "Ojo con esto",
+        "html": "<ul><li>En los tiempos, una Z alta es <b>peor</b>; en los salarios o las notas, es mejor.</li><li>Si la tabla da la <b>varianza</b>, saca la raíz antes de tipificar.</li><li>La media de las medias solo sirve si los grupos tienen el mismo tamaño.</li></ul>"
+      }
+    ]
+  },
+  {
+    "slug": "dispersion-forma-y-diagrama-de-caja",
+    "title": "Dispersión, forma y diagrama de caja",
+    "tema": 3,
+    "part": "Temario",
+    "blocks": [
+      {
+        "k": "box",
+        "tone": "formula",
+        "t": "Varianza muestral",
+        "html": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>S</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mo>∑</mo><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent=\"true\"><mi>x</mi><mo>ˉ</mo></mover><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>∑</mo><msubsup><mi>x</mi><mi>i</mi><mn>2</mn></msubsup><mo>−</mo><mi>n</mi><mtext> </mtext><msup><mover accent=\"true\"><mi>x</mi><mo>ˉ</mo></mover><mn>2</mn></msup></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding=\"application/x-tex\"> S^2 = \\frac{\\sum (x_i-\\bar{x})^2}{n-1} = \\frac{\\sum x_i^2 - n\\,\\bar{x}^2}{n-1} </annotation></semantics></math>"
+      },
+      {
+        "k": "box",
+        "tone": "formula",
+        "t": "Coeficiente de variación",
+        "html": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>C</mi><mi>V</mi><mo>=</mo><mfrac><mi>S</mi><mrow><mi mathvariant=\"normal\">∣</mi><mover accent=\"true\"><mi>x</mi><mo>ˉ</mo></mover><mi mathvariant=\"normal\">∣</mi></mrow></mfrac></mrow><annotation encoding=\"application/x-tex\"> CV = \\frac{S}{|\\bar{x}|} </annotation></semantics></math>Cuanto menor es, más representativa es la media."
+      },
+      {
+        "k": "h3",
+        "html": "Transformaciones lineales"
+      },
+      {
+        "k": "table",
+        "head": [
+          "",
+          "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>Y</mi><mo>=</mo><mi>X</mi><mo>+</mo><mi>a</mi></mrow><annotation encoding=\"application/x-tex\">Y = X + a</annotation></semantics></math>",
+          "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>Y</mi><mo>=</mo><mi>b</mi><mi>X</mi></mrow><annotation encoding=\"application/x-tex\">Y = bX</annotation></semantics></math>",
+          "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>Y</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>X</mi></mrow><annotation encoding=\"application/x-tex\">Y = a + bX</annotation></semantics></math>"
+        ],
+        "rows": [
+          [
+            "Media",
+            "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mover accent=\"true\"><mi>x</mi><mo>ˉ</mo></mover><mo>+</mo><mi>a</mi></mrow><annotation encoding=\"application/x-tex\">\\bar{x}+a</annotation></semantics></math>",
+            "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>b</mi><mtext> </mtext><mover accent=\"true\"><mi>x</mi><mo>ˉ</mo></mover></mrow><annotation encoding=\"application/x-tex\">b\\,\\bar{x}</annotation></semantics></math>",
+            "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mtext> </mtext><mover accent=\"true\"><mi>x</mi><mo>ˉ</mo></mover></mrow><annotation encoding=\"application/x-tex\">a+b\\,\\bar{x}</annotation></semantics></math>"
+          ],
+          [
+            "Desviación",
+            "No cambia",
+            "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi mathvariant=\"normal\">∣</mi><mi>b</mi><mi mathvariant=\"normal\">∣</mi><mtext> </mtext><mi>S</mi></mrow><annotation encoding=\"application/x-tex\">|b|\\,S</annotation></semantics></math>",
+            "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi mathvariant=\"normal\">∣</mi><mi>b</mi><mi mathvariant=\"normal\">∣</mi><mtext> </mtext><mi>S</mi></mrow><annotation encoding=\"application/x-tex\">|b|\\,S</annotation></semantics></math>"
+          ],
+          [
+            "CV",
+            "Baja si <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">a&gt;0</annotation></semantics></math>",
+            "No cambia",
+            "Hay que recalcularlo"
+          ]
+        ]
+      },
+      {
+        "k": "box",
+        "tone": "nota",
+        "t": "Ejemplo · subvención",
+        "html": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mover accent=\"true\"><mi>x</mi><mo>ˉ</mo></mover><mo>=</mo><mn>28</mn></mrow><annotation encoding=\"application/x-tex\">\\bar{x}=28</annotation></semantics></math>, <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>C</mi><mi>V</mi><mo>=</mo><mn>0,35</mn></mrow><annotation encoding=\"application/x-tex\">CV=0{,}35</annotation></semantics></math>, <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>Y</mi><mo>=</mo><mn>150</mn><mo>+</mo><mn>12</mn><mi>X</mi></mrow><annotation encoding=\"application/x-tex\">Y=150+12X</annotation></semantics></math>. Media: <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>150</mn><mo>+</mo><mn>12</mn><mo>⋅</mo><mn>28</mn><mo>=</mo><mn>486</mn></mrow><annotation encoding=\"application/x-tex\">150+12\\cdot 28=486</annotation></semantics></math>. Desviación: <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>12</mn><mo>⋅</mo><mn>0,35</mn><mo>⋅</mo><mn>28</mn><mo>=</mo><mn>117,6</mn></mrow><annotation encoding=\"application/x-tex\">12\\cdot 0{,}35\\cdot 28=117{,}6</annotation></semantics></math>. <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>C</mi><msub><mi>V</mi><mi>Y</mi></msub><mo>=</mo><mn>117,6</mn><mi mathvariant=\"normal\">/</mi><mn>486</mn><mo>=</mo><mn>0,242</mn></mrow><annotation encoding=\"application/x-tex\">CV_Y=117{,}6/486=0{,}242</annotation></semantics></math>."
+      },
+      {
+        "k": "h3",
+        "html": "Asimetría"
+      },
+      {
+        "k": "table",
+        "head": ["Cola", "Asimetría", "Media y mediana"],
+        "rows": [
+          [
+            "A la derecha",
+            "Positiva",
+            "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mover accent=\"true\"><mi>x</mi><mo>ˉ</mo></mover><mo>&gt;</mo><mi>M</mi><mi>e</mi></mrow><annotation encoding=\"application/x-tex\">\\bar{x} &gt; Me</annotation></semantics></math>"
+          ],
+          [
+            "A la izquierda",
+            "Negativa",
+            "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mover accent=\"true\"><mi>x</mi><mo>ˉ</mo></mover><mo>&lt;</mo><mi>M</mi><mi>e</mi></mrow><annotation encoding=\"application/x-tex\">\\bar{x} &lt; Me</annotation></semantics></math>"
+          ],
+          [
+            "Ninguna",
+            "Cero",
+            "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mover accent=\"true\"><mi>x</mi><mo>ˉ</mo></mover><mo>≈</mo><mi>M</mi><mi>e</mi></mrow><annotation encoding=\"application/x-tex\">\\bar{x} \\approx Me</annotation></semantics></math>"
+          ]
+        ]
+      },
+      {
+        "k": "h3",
+        "html": "Diagrama de caja"
+      },
+      {
+        "k": "box",
+        "tone": "formula",
+        "t": "Límites de los atípicos",
+        "html": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>Q</mi><mn>1</mn></msub><mo>−</mo><mn>1,5</mn><mtext> </mtext><mi>R</mi><mi>I</mi><mspace width=\"2em\"/><msub><mi>Q</mi><mn>3</mn></msub><mo>+</mo><mn>1,5</mn><mtext> </mtext><mi>R</mi><mi>I</mi><mspace width=\"2em\"/><mi>R</mi><mi>I</mi><mo>=</mo><msub><mi>Q</mi><mn>3</mn></msub><mo>−</mo><msub><mi>Q</mi><mn>1</mn></msub></mrow><annotation encoding=\"application/x-tex\"> Q_1 - 1{,}5\\,RI \\qquad Q_3 + 1{,}5\\,RI \\qquad RI = Q_3 - Q_1 </annotation></semantics></math>"
+      },
+      {
+        "k": "p",
+        "html": "La caja contiene el 50 % central. Cada tramo (bigote, media caja, media caja, bigote) tiene el 25 % de los datos."
+      },
+      {
+        "k": "box",
+        "tone": "ojo",
+        "t": "Ojo con esto",
+        "html": "<ul><li>La desviación <b>no</b> está entre 0 y 1.</li><li>Una subida porcentual no cambia el CV; una subida lineal lo reduce.</li><li>Entre la mediana y el máximo está el 50 %, no el 75 %.</li></ul>"
+      }
+    ]
+  },
+  {
+    "slug": "tablas-de-dos-variables",
+    "title": "Tablas de dos variables",
+    "tema": 4,
+    "part": "Temario",
+    "blocks": [
+      {
+        "k": "box",
+        "tone": "formula",
+        "t": "Frecuencias",
+        "html": "<ul><li>Conjunta: <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>f</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>n</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mi mathvariant=\"normal\">/</mi><mi>n</mi></mrow><annotation encoding=\"application/x-tex\">f_{ij}=n_{ij}/n</annotation></semantics></math>.</li><li>Marginales: totales de fila <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>n</mi><mrow><mi>i</mi><mo>⋅</mo></mrow></msub></mrow><annotation encoding=\"application/x-tex\">n_{i\\cdot}</annotation></semantics></math> y de columna <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>n</mi><mrow><mo>⋅</mo><mi>j</mi></mrow></msub></mrow><annotation encoding=\"application/x-tex\">n_{\\cdot j}</annotation></semantics></math>.</li><li>Condicionada: <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>∣</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy=\"false\">)</mo><mo>=</mo><msub><mi>n</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mi mathvariant=\"normal\">/</mi><msub><mi>n</mi><mrow><mo>⋅</mo><mi>j</mi></mrow></msub></mrow><annotation encoding=\"application/x-tex\">f(x_i \\mid y_j)=n_{ij}/n_{\\cdot j}</annotation></semantics></math>.</li></ul>"
+      },
+      {
+        "k": "box",
+        "tone": "examen",
+        "t": "La pregunta clave",
+        "html": "¿Cuál es el <b>total</b>? «De las empresas del Centro, ¿cuántas operan…?» divide por el total del Centro. «De las que operan en el mercado regional, ¿cuántas son del Centro?» divide por el total del mercado regional."
+      },
+      {
+        "k": "box",
+        "tone": "formula",
+        "t": "Independencia",
+        "html": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>n</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>n</mi><mrow><mi>i</mi><mo>⋅</mo></mrow></msub><mtext>  </mtext><msub><mi>n</mi><mrow><mo>⋅</mo><mi>j</mi></mrow></msub></mrow><mi>n</mi></mfrac><mspace width=\"1em\"/><mtext>en todas las casillas</mtext></mrow><annotation encoding=\"application/x-tex\"> n_{ij} = \\frac{n_{i\\cdot}\\; n_{\\cdot j}}{n} \\quad \\text{en todas las casillas} </annotation></semantics></math>Las condicionadas son iguales a las marginales."
+      },
+      {
+        "k": "box",
+        "tone": "nota",
+        "t": "Ejemplo · frecuencia esperada",
+        "html": "Fila de 30, columna de 10 y 80 en total: <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>30</mn><mo>⋅</mo><mn>10</mn><mi mathvariant=\"normal\">/</mi><mn>80</mn><mo>=</mo><mn>3,75</mn></mrow><annotation encoding=\"application/x-tex\">30\\cdot 10/80 = 3{,}75</annotation></semantics></math>."
+      },
+      {
+        "k": "box",
+        "tone": "ojo",
+        "t": "Ojo con esto",
+        "html": "<ul><li>La frecuencia esperada puede tener decimales; la observada, no.</li><li>Con independencia, la media de X es la misma en todos los grupos de Y.</li></ul>"
+      }
+    ]
+  },
+  {
+    "slug": "covarianza-correlacion-y-regresion",
+    "title": "Covarianza, correlación y regresión",
+    "tema": 4,
+    "part": "Temario",
+    "blocks": [
+      {
+        "k": "box",
+        "tone": "formula",
+        "t": "Covarianza",
+        "html": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>S</mi><mrow><mi>X</mi><mi>Y</mi></mrow></msub><mo>=</mo><mfrac><mrow><mo>∑</mo><msub><mi>x</mi><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mi>n</mi><mtext> </mtext><mover accent=\"true\"><mi>x</mi><mo>ˉ</mo></mover><mtext> </mtext><mover accent=\"true\"><mi>y</mi><mo>ˉ</mo></mover></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding=\"application/x-tex\"> S_{XY} = \\frac{\\sum x_i y_i - n\\,\\bar{x}\\,\\bar{y}}{n-1} </annotation></semantics></math>El signo indica el sentido de la relación lineal."
+      },
+      {
+        "k": "box",
+        "tone": "formula",
+        "t": "Correlación",
+        "html": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>r</mi><mo>=</mo><mfrac><msub><mi>S</mi><mrow><mi>X</mi><mi>Y</mi></mrow></msub><mrow><msub><mi>S</mi><mi>X</mi></msub><msub><mi>S</mi><mi>Y</mi></msub></mrow></mfrac><mspace width=\"2em\"/><mo>−</mo><mn>1</mn><mo>≤</mo><mi>r</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\"> r = \\frac{S_{XY}}{S_X S_Y} \\qquad -1 \\le r \\le 1 </annotation></semantics></math>"
+      },
+      {
+        "k": "box",
+        "tone": "formula",
+        "t": "Recta de Y sobre X",
+        "html": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>b</mi><mo>=</mo><mfrac><msub><mi>S</mi><mrow><mi>X</mi><mi>Y</mi></mrow></msub><msubsup><mi>S</mi><mi>X</mi><mn>2</mn></msubsup></mfrac><mspace width=\"2em\"/><mi>a</mi><mo>=</mo><mover accent=\"true\"><mi>y</mi><mo>ˉ</mo></mover><mo>−</mo><mi>b</mi><mtext> </mtext><mover accent=\"true\"><mi>x</mi><mo>ˉ</mo></mover><mspace width=\"2em\"/><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mtext> </mtext><mi>x</mi></mrow><annotation encoding=\"application/x-tex\"> b = \\frac{S_{XY}}{S_X^2} \\qquad a = \\bar{y} - b\\,\\bar{x} \\qquad \\hat{y} = a + b\\,x </annotation></semantics></math>"
+      },
+      {
+        "k": "box",
+        "tone": "formula",
+        "t": "Bondad del ajuste",
+        "html": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mfrac><msubsup><mi>S</mi><mrow><mi>X</mi><mi>Y</mi></mrow><mn>2</mn></msubsup><mrow><msubsup><mi>S</mi><mi>X</mi><mn>2</mn></msubsup><mtext> </mtext><msubsup><mi>S</mi><mi>Y</mi><mn>2</mn></msubsup></mrow></mfrac><mo>=</mo><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding=\"application/x-tex\"> R^2 = \\frac{S_{XY}^2}{S_X^2\\, S_Y^2} = r^2 </annotation></semantics></math>Es la parte de la variación de Y que explica la recta."
+      },
+      {
+        "k": "h3",
+        "html": "De las sumas a la recta"
+      },
+      {
+        "k": "ol",
+        "items": [
+          "Medias: <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mover accent=\"true\"><mi>x</mi><mo>ˉ</mo></mover></mrow><annotation encoding=\"application/x-tex\">\\bar{x}</annotation></semantics></math> e <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mover accent=\"true\"><mi>y</mi><mo>ˉ</mo></mover></mrow><annotation encoding=\"application/x-tex\">\\bar{y}</annotation></semantics></math>.",
+          "Covarianza y varianza de X.",
+          "Pendiente <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>b</mi></mrow><annotation encoding=\"application/x-tex\">b</annotation></semantics></math> y después <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>a</mi></mrow><annotation encoding=\"application/x-tex\">a</annotation></semantics></math>.",
+          "Si te piden <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow><annotation encoding=\"application/x-tex\">R^2</annotation></semantics></math>, calcula también la varianza de Y."
+        ]
+      },
+      {
+        "k": "box",
+        "tone": "nota",
+        "t": "Ejemplo · 25 sucursales",
+        "html": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mover accent=\"true\"><mi>x</mi><mo>ˉ</mo></mover><mo>=</mo><mn>20</mn></mrow><annotation encoding=\"application/x-tex\">\\bar{x}=20</annotation></semantics></math>, <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mover accent=\"true\"><mi>y</mi><mo>ˉ</mo></mover><mo>=</mo><mn>30</mn></mrow><annotation encoding=\"application/x-tex\">\\bar{y}=30</annotation></semantics></math>, <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>S</mi><mrow><mi>X</mi><mi>Y</mi></mrow></msub><mo>=</mo><mn>91</mn></mrow><annotation encoding=\"application/x-tex\">S_{XY}=91</annotation></semantics></math>, <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msubsup><mi>S</mi><mi>X</mi><mn>2</mn></msubsup><mo>=</mo><mn>140</mn></mrow><annotation encoding=\"application/x-tex\">S_X^2=140</annotation></semantics></math>, <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msubsup><mi>S</mi><mi>Y</mi><mn>2</mn></msubsup><mo>=</mo><mn>190</mn></mrow><annotation encoding=\"application/x-tex\">S_Y^2=190</annotation></semantics></math>. Pendiente <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>91</mn><mi mathvariant=\"normal\">/</mi><mn>140</mn><mo>=</mo><mn>0,65</mn></mrow><annotation encoding=\"application/x-tex\">91/140=0{,}65</annotation></semantics></math>; <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>a</mi><mo>=</mo><mn>30</mn><mo>−</mo><mn>0,65</mn><mo>⋅</mo><mn>20</mn><mo>=</mo><mn>17</mn></mrow><annotation encoding=\"application/x-tex\">a=30-0{,}65\\cdot 20=17</annotation></semantics></math>; <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><msup><mn>91</mn><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mn>140</mn><mo>⋅</mo><mn>190</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0,311</mn></mrow><annotation encoding=\"application/x-tex\">R^2=91^2/(140\\cdot 190)=0{,}311</annotation></semantics></math>."
+      },
+      {
+        "k": "h3",
+        "html": "Elegir la mejor variable"
+      },
+      {
+        "k": "p",
+        "html": "Con la matriz de varianzas y covarianzas, calcula el <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow><annotation encoding=\"application/x-tex\">R^2</annotation></semantics></math> de cada X con Y y quédate con el mayor. La diagonal son las varianzas."
+      },
+      {
+        "k": "h3",
+        "html": "Transformaciones"
+      },
+      {
+        "k": "box",
+        "tone": "formula",
+        "t": "Escala",
+        "html": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>V</mi><mo stretchy=\"false\">(</mo><mi>a</mi><mi>X</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mtext> </mtext><mi>V</mi><mo stretchy=\"false\">(</mo><mi>X</mi><mo stretchy=\"false\">)</mo><mspace width=\"2em\"/><mi>C</mi><mi>o</mi><mi>v</mi><mo stretchy=\"false\">(</mo><mi>a</mi><mi>X</mi><mo separator=\"true\">,</mo><mi>b</mi><mi>Y</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>a</mi><mtext> </mtext><mi>b</mi><mtext> </mtext><mi>C</mi><mi>o</mi><mi>v</mi><mo stretchy=\"false\">(</mo><mi>X</mi><mo separator=\"true\">,</mo><mi>Y</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\"> V(aX)=a^2\\,V(X) \\qquad Cov(aX,bY)=a\\,b\\,Cov(X,Y) </annotation></semantics></math>Sumar constantes no cambia nada de esto."
+      },
+      {
+        "k": "box",
+        "tone": "ojo",
+        "t": "Ojo con esto",
+        "html": "<ul><li>Mira las <b>unidades</b> de X: si va en miles de euros, 50.000 € es <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>=</mo><mn>50</mn></mrow><annotation encoding=\"application/x-tex\">x=50</annotation></semantics></math>.</li><li><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow><annotation encoding=\"application/x-tex\">R^2</annotation></semantics></math> habla de la variable explicada (Y), nunca de X.</li><li>Covarianza cero no implica independencia: solo que no hay relación <b>lineal</b>.</li><li>La recta de X sobre Y es otra recta: no se despeja.</li></ul>"
+      }
+    ]
+  },
+  {
+    "slug": "probabilidad",
+    "title": "Probabilidad",
+    "tema": 5,
+    "part": "Temario",
+    "blocks": [
+      {
+        "k": "box",
+        "tone": "formula",
+        "t": "Reglas básicas",
+        "html": "<ul><li>Unión: <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>P</mi><mo stretchy=\"false\">(</mo><mi>A</mi><mo stretchy=\"false\">)</mo><mo>+</mo><mi>P</mi><mo stretchy=\"false\">(</mo><mi>B</mi><mo stretchy=\"false\">)</mo><mo>−</mo><mi>P</mi><mo stretchy=\"false\">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">P(A\\cup B)=P(A)+P(B)-P(A\\cap B)</annotation></semantics></math>.</li><li>Contrario: <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mo stretchy=\"false\">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi>P</mi><mo stretchy=\"false\">(</mo><mi>A</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">P(\\bar{A})=1-P(A)</annotation></semantics></math>.</li><li>Ninguno: <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mo>∩</mo><mover accent=\"true\"><mi>B</mi><mo>ˉ</mo></mover><mo stretchy=\"false\">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi>P</mi><mo stretchy=\"false\">(</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">P(\\bar{A}\\cap\\bar{B})=1-P(A\\cup B)</annotation></semantics></math>.</li><li>Solo uno: <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mi>A</mi><mo stretchy=\"false\">)</mo><mo>+</mo><mi>P</mi><mo stretchy=\"false\">(</mo><mi>B</mi><mo stretchy=\"false\">)</mo><mo>−</mo><mn>2</mn><mi>P</mi><mo stretchy=\"false\">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">P(A)+P(B)-2P(A\\cap B)</annotation></semantics></math>.</li></ul>"
+      },
+      {
+        "k": "box",
+        "tone": "formula",
+        "t": "Condicionada y producto",
+        "html": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mi>A</mi><mo>∣</mo><mi>B</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy=\"false\">)</mo></mrow><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mi>B</mi><mo stretchy=\"false\">)</mo></mrow></mfrac><mspace width=\"2em\"/><mi>P</mi><mo stretchy=\"false\">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>P</mi><mo stretchy=\"false\">(</mo><mi>B</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><mi>P</mi><mo stretchy=\"false\">(</mo><mi>A</mi><mo>∣</mo><mi>B</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\"> P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)} \\qquad P(A\\cap B)=P(B)\\,P(A\\mid B) </annotation></semantics></math>"
+      },
+      {
+        "k": "table",
+        "head": ["", "Independientes", "Incompatibles"],
+        "rows": [
+          [
+            "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">P(A\\cap B)</annotation></semantics></math>",
+            "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mi>A</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><mi>P</mi><mo stretchy=\"false\">(</mo><mi>B</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">P(A)\\,P(B)</annotation></semantics></math>",
+            "0"
+          ],
+          [
+            "Qué significa",
+            "Que ocurra uno no cambia la probabilidad del otro",
+            "No pueden ocurrir a la vez"
+          ]
+        ]
+      },
+      {
+        "k": "h3",
+        "html": "Probabilidad total y Bayes"
+      },
+      {
+        "k": "box",
+        "tone": "formula",
+        "t": "Con varias vías",
+        "html": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mi>D</mi><mo stretchy=\"false\">)</mo><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mi>P</mi><mo stretchy=\"false\">(</mo><msub><mi>V</mi><mi>i</mi></msub><mo stretchy=\"false\">)</mo><mtext> </mtext><mi>P</mi><mo stretchy=\"false\">(</mo><mi>D</mi><mo>∣</mo><msub><mi>V</mi><mi>i</mi></msub><mo stretchy=\"false\">)</mo><mspace width=\"2em\"/><mi>P</mi><mo stretchy=\"false\">(</mo><msub><mi>V</mi><mi>i</mi></msub><mo>∣</mo><mi>D</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><msub><mi>V</mi><mi>i</mi></msub><mo stretchy=\"false\">)</mo><mtext> </mtext><mi>P</mi><mo stretchy=\"false\">(</mo><mi>D</mi><mo>∣</mo><msub><mi>V</mi><mi>i</mi></msub><mo stretchy=\"false\">)</mo></mrow><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mi>D</mi><mo stretchy=\"false\">)</mo></mrow></mfrac></mrow><annotation encoding=\"application/x-tex\"> P(D)=\\sum_i P(V_i)\\,P(D\\mid V_i) \\qquad P(V_i\\mid D)=\\frac{P(V_i)\\,P(D\\mid V_i)}{P(D)} </annotation></semantics></math>"
+      },
+      {
+        "k": "box",
+        "tone": "nota",
+        "t": "Ejemplo · la gestoría",
+        "html": "40 % con 8 % de errores, 20 % con 10 % y 40 % sin errores. <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mi>E</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0,032</mn><mo>+</mo><mn>0,020</mn><mo>=</mo><mn>0,052</mn></mrow><annotation encoding=\"application/x-tex\">P(E)=0{,}032+0{,}020=0{,}052</annotation></semantics></math>. Si hay error, la probabilidad de que sea de la gestoría es <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0,020</mn><mi mathvariant=\"normal\">/</mi><mn>0,052</mn><mo>=</mo><mn>0,385</mn></mrow><annotation encoding=\"application/x-tex\">0{,}020/0{,}052=0{,}385</annotation></semantics></math>."
+      },
+      {
+        "k": "box",
+        "tone": "examen",
+        "t": "Truco",
+        "html": "«Al menos uno» se calcula casi siempre con el contrario: <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mo>−</mo><mi>P</mi><mo stretchy=\"false\">(</mo><mtext>ninguno</mtext><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">1 - P(\\text{ninguno})</annotation></semantics></math>."
+      },
+      {
+        "k": "box",
+        "tone": "ojo",
+        "t": "Ojo con esto",
+        "html": "<ul><li>«Se sabe que…» o «si ha…» avisa de una condicionada.</li><li><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mi>A</mi><mo>∣</mo><mi>B</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">P(A\\mid B)</annotation></semantics></math> y <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mi>B</mi><mo>∣</mo><mi>A</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">P(B\\mid A)</annotation></semantics></math> no son lo mismo.</li><li>Dos sucesos con probabilidad positiva no pueden ser independientes e incompatibles a la vez.</li></ul>"
+      }
+    ]
+  },
+  {
+    "slug": "variable-aleatoria",
+    "title": "Variable aleatoria",
+    "tema": 6,
+    "part": "Temario",
+    "blocks": [
+      {
+        "k": "table",
+        "head": ["", "Discreta", "Continua"],
+        "rows": [
+          [
+            "Función",
+            "Cuantía <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mi>X</mi><mo>=</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">P(X=x)</annotation></semantics></math>, suma 1",
+            "Densidad <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">f(x)\\ge 0</annotation></semantics></math>, área 1"
+          ],
+          [
+            "Distribución <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>F</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">F(x)</annotation></semantics></math>",
+            "Suma hasta <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi></mrow><annotation encoding=\"application/x-tex\">x</annotation></semantics></math>",
+            "Área hasta <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi></mrow><annotation encoding=\"application/x-tex\">x</annotation></semantics></math>"
+          ],
+          [
+            "Esperanza",
+            "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>∑</mo><mi>x</mi><mtext> </mtext><mi>P</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\sum x\\,P(x)</annotation></semantics></math>",
+            "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>∫</mo><mi>x</mi><mtext> </mtext><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><mi>d</mi><mi>x</mi></mrow><annotation encoding=\"application/x-tex\">\\int x\\,f(x)\\,dx</annotation></semantics></math>"
+          ],
+          [
+            "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mi>X</mi><mo>=</mo><mi>a</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">P(X=a)</annotation></semantics></math>",
+            "Puede ser positiva",
+            "Siempre 0"
+          ]
+        ]
+      },
+      {
+        "k": "box",
+        "tone": "formula",
+        "t": "Varianza",
+        "html": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>V</mi><mo stretchy=\"false\">(</mo><mi>X</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>E</mi><mo stretchy=\"false\">(</mo><msup><mi>X</mi><mn>2</mn></msup><mo stretchy=\"false\">)</mo><mo>−</mo><mi>E</mi><mo stretchy=\"false\">(</mo><mi>X</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow><annotation encoding=\"application/x-tex\"> V(X) = E(X^2) - E(X)^2 </annotation></semantics></math>"
+      },
+      {
+        "k": "box",
+        "tone": "formula",
+        "t": "Transformación lineal",
+        "html": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>E</mi><mo stretchy=\"false\">(</mo><mi>a</mi><mi>X</mi><mo>+</mo><mi>b</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>a</mi><mtext> </mtext><mi>E</mi><mo stretchy=\"false\">(</mo><mi>X</mi><mo stretchy=\"false\">)</mo><mo>+</mo><mi>b</mi><mspace width=\"2em\"/><mi>V</mi><mo stretchy=\"false\">(</mo><mi>a</mi><mi>X</mi><mo>+</mo><mi>b</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mtext> </mtext><mi>V</mi><mo stretchy=\"false\">(</mo><mi>X</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\"> E(aX+b)=a\\,E(X)+b \\qquad V(aX+b)=a^2\\,V(X) </annotation></semantics></math>"
+      },
+      {
+        "k": "h3",
+        "html": "Encontrar la constante k"
+      },
+      {
+        "k": "p",
+        "html": "Suma (o integra) todas las probabilidades e iguala a 1. Si la pregunta es condicionada, k se simplifica y no hace falta calcularla."
+      },
+      {
+        "k": "box",
+        "tone": "nota",
+        "t": "Ejemplo · densidad $x/2$ en [0, 2]",
+        "html": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>E</mi><mo stretchy=\"false\">(</mo><mi>X</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>2</mn></mfrac><mtext> </mtext><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><mn>4</mn><mn>3</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">E(X)=\\int_0^2 \\frac{x^2}{2}\\,dx=\\frac{4}{3}</annotation></semantics></math>; <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>E</mi><mo stretchy=\"false\">(</mo><msup><mi>X</mi><mn>2</mn></msup><mo stretchy=\"false\">)</mo><mo>=</mo><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">E(X^2)=2</annotation></semantics></math>; <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>V</mi><mo stretchy=\"false\">(</mo><mi>X</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>2</mn><mo>−</mo><mfrac><mn>16</mn><mn>9</mn></mfrac><mo>=</mo><mfrac><mn>2</mn><mn>9</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">V(X)=2-\\frac{16}{9}=\\frac{2}{9}</annotation></semantics></math>. Para <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>Y</mi><mo>=</mo><mn>3</mn><mi>X</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">Y=3X+1</annotation></semantics></math>: <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>E</mi><mo stretchy=\"false\">(</mo><mi>Y</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>5</mn></mrow><annotation encoding=\"application/x-tex\">E(Y)=5</annotation></semantics></math> y <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>V</mi><mo stretchy=\"false\">(</mo><mi>Y</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>9</mn><mo>⋅</mo><mfrac><mn>2</mn><mn>9</mn></mfrac><mo>=</mo><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">V(Y)=9\\cdot\\frac{2}{9}=2</annotation></semantics></math>."
+      },
+      {
+        "k": "box",
+        "tone": "formula",
+        "t": "Condicionada con F",
+        "html": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mi>X</mi><mo>&lt;</mo><mi>a</mi><mo>∣</mo><mi>X</mi><mo>&lt;</mo><mi>b</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><mrow><mi>F</mi><mo stretchy=\"false\">(</mo><mi>a</mi><mo stretchy=\"false\">)</mo></mrow><mrow><mi>F</mi><mo stretchy=\"false\">(</mo><mi>b</mi><mo stretchy=\"false\">)</mo></mrow></mfrac><mspace width=\"2em\"/><mo stretchy=\"false\">(</mo><mi>a</mi><mo>&lt;</mo><mi>b</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\"> P(X&lt;a \\mid X&lt;b)=\\frac{F(a)}{F(b)} \\qquad (a&lt;b) </annotation></semantics></math>"
+      },
+      {
+        "k": "box",
+        "tone": "ojo",
+        "t": "Ojo con esto",
+        "html": "<ul><li><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>F</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">F(x)</annotation></semantics></math> nunca decrece, pero puede tener tramos planos.</li><li>La densidad sí puede ser mayor que 1.</li><li>No olvides elevar <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>E</mi><mo stretchy=\"false\">(</mo><mi>X</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">E(X)</annotation></semantics></math> al cuadrado al calcular la varianza.</li></ul>"
+      }
+    ]
+  },
+  {
+    "slug": "binomial-y-normal",
+    "title": "Binomial y normal",
+    "tema": 7,
+    "part": "Temario",
+    "blocks": [
+      {
+        "k": "box",
+        "tone": "formula",
+        "t": "Binomial $B(n, p)$",
+        "html": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mrow><mo fence=\"true\">(</mo><mfrac linethickness=\"0px\"><mi>n</mi><mi>k</mi></mfrac><mo fence=\"true\">)</mo></mrow><msup><mi>p</mi><mi>k</mi></msup><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy=\"false\">)</mo><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></msup></mrow><annotation encoding=\"application/x-tex\"> P(X=k)=\\binom{n}{k}p^k(1-p)^{n-k} </annotation></semantics></math><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>E</mi><mo stretchy=\"false\">(</mo><mi>X</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>n</mi><mtext> </mtext><mi>p</mi><mspace width=\"2em\"/><mi>V</mi><mo stretchy=\"false\">(</mo><mi>X</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>n</mi><mtext> </mtext><mi>p</mi><mtext> </mtext><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\"> E(X)=n\\,p \\qquad V(X)=n\\,p\\,(1-p) </annotation></semantics></math>"
+      },
+      {
+        "k": "p",
+        "html": "Se usa con <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi></mrow><annotation encoding=\"application/x-tex\">n</annotation></semantics></math> pruebas independientes, dos resultados posibles y la misma <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>p</mi></mrow><annotation encoding=\"application/x-tex\">p</annotation></semantics></math> en todas."
+      },
+      {
+        "k": "h3",
+        "html": "Normal <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>N</mi><mo stretchy=\"false\">(</mo><mi>μ</mi><mo separator=\"true\">,</mo><mi>σ</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">N(\\mu, \\sigma)</annotation></semantics></math>"
+      },
+      {
+        "k": "box",
+        "tone": "formula",
+        "t": "Tipificar",
+        "html": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Z</mi><mo>=</mo><mfrac><mrow><mi>X</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac><mo>∼</mo><mi>N</mi><mo stretchy=\"false\">(</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\"> Z=\\frac{X-\\mu}{\\sigma} \\sim N(0,1) </annotation></semantics></math>"
+      },
+      {
+        "k": "table",
+        "head": ["Te piden", "Con la tabla"],
+        "rows": [
+          [
+            "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mi>Z</mi><mo>&lt;</mo><mi>z</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">P(Z&lt;z)</annotation></semantics></math>",
+            "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>F</mi><mo stretchy=\"false\">(</mo><mi>z</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">F(z)</annotation></semantics></math>"
+          ],
+          [
+            "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mi>Z</mi><mo>&gt;</mo><mi>z</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">P(Z&gt;z)</annotation></semantics></math>",
+            "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mo>−</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mi>z</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">1-F(z)</annotation></semantics></math>"
+          ],
+          [
+            "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mi>Z</mi><mo>&lt;</mo><mo>−</mo><mi>z</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">P(Z&lt;-z)</annotation></semantics></math>",
+            "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mo>−</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mi>z</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">1-F(z)</annotation></semantics></math>"
+          ],
+          [
+            "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><msub><mi>z</mi><mn>1</mn></msub><mo>&lt;</mo><mi>Z</mi><mo>&lt;</mo><msub><mi>z</mi><mn>2</mn></msub><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">P(z_1&lt;Z&lt;z_2)</annotation></semantics></math>",
+            "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>F</mi><mo stretchy=\"false\">(</mo><msub><mi>z</mi><mn>2</mn></msub><mo stretchy=\"false\">)</mo><mo>−</mo><mi>F</mi><mo stretchy=\"false\">(</mo><msub><mi>z</mi><mn>1</mn></msub><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">F(z_2)-F(z_1)</annotation></semantics></math>"
+          ]
+        ]
+      },
+      {
+        "k": "box",
+        "tone": "nota",
+        "t": "Ejemplo · latas",
+        "html": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">\\mu=2</annotation></semantics></math> kg, <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>0,4</mn></mrow><annotation encoding=\"application/x-tex\">\\sigma=0{,}4</annotation></semantics></math> kg, 100.000 latas. Menos de 1,6 kg: <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>Z</mi><mo>=</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">Z=-1</annotation></semantics></math> y <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>P</mi><mo>=</mo><mn>1</mn><mo>−</mo><mn>0,8413</mn><mo>=</mo><mn>0,1587</mn></mrow><annotation encoding=\"application/x-tex\">P=1-0{,}8413=0{,}1587</annotation></semantics></math>, unas 15.870 latas."
+      },
+      {
+        "k": "h3",
+        "html": "Problema inverso"
+      },
+      {
+        "k": "p",
+        "html": "Busca la probabilidad <b>dentro</b> de la tabla, lee la z y deshaz la tipificación: <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>=</mo><mi>μ</mi><mo>+</mo><mi>z</mi><mtext> </mtext><mi>σ</mi></mrow><annotation encoding=\"application/x-tex\">x=\\mu+z\\,\\sigma</annotation></semantics></math>. Las más usadas: 1,28 (90 %), 1,645 (95 %) y 1,96 (97,5 %)."
+      },
+      {
+        "k": "box",
+        "tone": "ojo",
+        "t": "Ojo con esto",
+        "html": "<ul><li>Fíjate en si te dan <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>σ</mi></mrow><annotation encoding=\"application/x-tex\">\\sigma</annotation></semantics></math> o <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding=\"application/x-tex\">\\sigma^2</annotation></semantics></math>.</li><li>Pasa todo a la misma unidad antes de tipificar (400 g son 0,4 kg).</li><li>Haz un dibujo: evita coger la cola equivocada.</li></ul>"
+      }
+    ]
+  },
+  {
+    "slug": "estrategia-para-el-examen",
+    "title": "Estrategia para el examen",
+    "tema": null,
+    "part": "Anexos",
+    "blocks": [
+      {
+        "k": "p",
+        "html": "El simulacro tiene 18 preguntas de 4 opciones. Cada acierto suma 1, cada error resta 0,33 y las blancas no restan."
+      },
+      {
+        "k": "ul",
+        "items": [
+          "Si no descartas ninguna opción, responder al azar sale a cero de media: no ganas nada.",
+          "Si descartas <b>una</b> con seguridad, ya compensa responder.",
+          "Empieza por las de una sola fórmula (CV, Z, predicción, normal) y deja para el final las sumas largas."
+        ]
+      },
+      {
+        "k": "h3",
+        "html": "Resultados imposibles"
+      },
+      {
+        "k": "ul",
+        "items": [
+          "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow><annotation encoding=\"application/x-tex\">R^2</annotation></semantics></math> negativo o mayor que 1.",
+          "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi mathvariant=\"normal\">∣</mi><mi>r</mi><mi mathvariant=\"normal\">∣</mi></mrow><annotation encoding=\"application/x-tex\">|r|</annotation></semantics></math> mayor que 1.",
+          "Una desviación o una varianza negativas.",
+          "Una probabilidad mayor que 1.",
+          "Pendiente y covarianza con signos distintos."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "tabla-de-la-n-0-1",
+    "title": "Tabla de la N(0, 1)",
+    "tema": null,
+    "part": "Anexos",
+    "blocks": [
+      {
+        "k": "p",
+        "html": "Da <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>F</mi><mo stretchy=\"false\">(</mo><mi>z</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>P</mi><mo stretchy=\"false\">(</mo><mi>Z</mi><mo>≤</mo><mi>z</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">F(z)=P(Z\\le z)</annotation></semantics></math>. La fila es la z hasta el primer decimal y la columna, el segundo decimal."
+      },
+      {
+        "k": "table",
+        "head": [
+          "z",
+          "0,00",
+          "0,01",
+          "0,02",
+          "0,03",
+          "0,04",
+          "0,05",
+          "0,06",
+          "0,07",
+          "0,08",
+          "0,09"
+        ],
+        "rows": [
+          [
+            "<b>0,0</b>",
+            "0,5000",
+            "0,5040",
+            "0,5080",
+            "0,5120",
+            "0,5160",
+            "0,5199",
+            "0,5239",
+            "0,5279",
+            "0,5319",
+            "0,5359"
+          ],
+          [
+            "<b>0,1</b>",
+            "0,5398",
+            "0,5438",
+            "0,5478",
+            "0,5517",
+            "0,5557",
+            "0,5596",
+            "0,5636",
+            "0,5675",
+            "0,5714",
+            "0,5753"
+          ],
+          [
+            "<b>0,2</b>",
+            "0,5793",
+            "0,5832",
+            "0,5871",
+            "0,5910",
+            "0,5948",
+            "0,5987",
+            "0,6026",
+            "0,6064",
+            "0,6103",
+            "0,6141"
+          ],
+          [
+            "<b>0,3</b>",
+            "0,6179",
+            "0,6217",
+            "0,6255",
+            "0,6293",
+            "0,6331",
+            "0,6368",
+            "0,6406",
+            "0,6443",
+            "0,6480",
+            "0,6517"
+          ],
+          [
+            "<b>0,4</b>",
+            "0,6554",
+            "0,6591",
+            "0,6628",
+            "0,6664",
+            "0,6700",
+            "0,6736",
+            "0,6772",
+            "0,6808",
+            "0,6844",
+            "0,6879"
+          ],
+          [
+            "<b>0,5</b>",
+            "0,6915",
+            "0,6950",
+            "0,6985",
+            "0,7019",
+            "0,7054",
+            "0,7088",
+            "0,7123",
+            "0,7157",
+            "0,7190",
+            "0,7224"
+          ],
+          [
+            "<b>0,6</b>",
+            "0,7257",
+            "0,7291",
+            "0,7324",
+            "0,7357",
+            "0,7389",
+            "0,7422",
+            "0,7454",
+            "0,7486",
+            "0,7517",
+            "0,7549"
+          ],
+          [
+            "<b>0,7</b>",
+            "0,7580",
+            "0,7611",
+            "0,7642",
+            "0,7673",
+            "0,7704",
+            "0,7734",
+            "0,7764",
+            "0,7794",
+            "0,7823",
+            "0,7852"
+          ],
+          [
+            "<b>0,8</b>",
+            "0,7881",
+            "0,7910",
+            "0,7939",
+            "0,7967",
+            "0,7995",
+            "0,8023",
+            "0,8051",
+            "0,8078",
+            "0,8106",
+            "0,8133"
+          ],
+          [
+            "<b>0,9</b>",
+            "0,8159",
+            "0,8186",
+            "0,8212",
+            "0,8238",
+            "0,8264",
+            "0,8289",
+            "0,8315",
+            "0,8340",
+            "0,8365",
+            "0,8389"
+          ],
+          [
+            "<b>1,0</b>",
+            "0,8413",
+            "0,8438",
+            "0,8461",
+            "0,8485",
+            "0,8508",
+            "0,8531",
+            "0,8554",
+            "0,8577",
+            "0,8599",
+            "0,8621"
+          ],
+          [
+            "<b>1,1</b>",
+            "0,8643",
+            "0,8665",
+            "0,8686",
+            "0,8708",
+            "0,8729",
+            "0,8749",
+            "0,8770",
+            "0,8790",
+            "0,8810",
+            "0,8830"
+          ],
+          [
+            "<b>1,2</b>",
+            "0,8849",
+            "0,8869",
+            "0,8888",
+            "0,8907",
+            "0,8925",
+            "0,8944",
+            "0,8962",
+            "0,8980",
+            "0,8997",
+            "0,9015"
+          ],
+          [
+            "<b>1,3</b>",
+            "0,9032",
+            "0,9049",
+            "0,9066",
+            "0,9082",
+            "0,9099",
+            "0,9115",
+            "0,9131",
+            "0,9147",
+            "0,9162",
+            "0,9177"
+          ],
+          [
+            "<b>1,4</b>",
+            "0,9192",
+            "0,9207",
+            "0,9222",
+            "0,9236",
+            "0,9251",
+            "0,9265",
+            "0,9279",
+            "0,9292",
+            "0,9306",
+            "0,9319"
+          ],
+          [
+            "<b>1,5</b>",
+            "0,9332",
+            "0,9345",
+            "0,9357",
+            "0,9370",
+            "0,9382",
+            "0,9394",
+            "0,9406",
+            "0,9418",
+            "0,9429",
+            "0,9441"
+          ],
+          [
+            "<b>1,6</b>",
+            "0,9452",
+            "0,9463",
+            "0,9474",
+            "0,9484",
+            "0,9495",
+            "0,9505",
+            "0,9515",
+            "0,9525",
+            "0,9535",
+            "0,9545"
+          ],
+          [
+            "<b>1,7</b>",
+            "0,9554",
+            "0,9564",
+            "0,9573",
+            "0,9582",
+            "0,9591",
+            "0,9599",
+            "0,9608",
+            "0,9616",
+            "0,9625",
+            "0,9633"
+          ],
+          [
+            "<b>1,8</b>",
+            "0,9641",
+            "0,9649",
+            "0,9656",
+            "0,9664",
+            "0,9671",
+            "0,9678",
+            "0,9686",
+            "0,9693",
+            "0,9699",
+            "0,9706"
+          ],
+          [
+            "<b>1,9</b>",
+            "0,9713",
+            "0,9719",
+            "0,9726",
+            "0,9732",
+            "0,9738",
+            "0,9744",
+            "0,9750",
+            "0,9756",
+            "0,9761",
+            "0,9767"
+          ],
+          [
+            "<b>2,0</b>",
+            "0,9772",
+            "0,9778",
+            "0,9783",
+            "0,9788",
+            "0,9793",
+            "0,9798",
+            "0,9803",
+            "0,9808",
+            "0,9812",
+            "0,9817"
+          ],
+          [
+            "<b>2,1</b>",
+            "0,9821",
+            "0,9826",
+            "0,9830",
+            "0,9834",
+            "0,9838",
+            "0,9842",
+            "0,9846",
+            "0,9850",
+            "0,9854",
+            "0,9857"
+          ],
+          [
+            "<b>2,2</b>",
+            "0,9861",
+            "0,9864",
+            "0,9868",
+            "0,9871",
+            "0,9875",
+            "0,9878",
+            "0,9881",
+            "0,9884",
+            "0,9887",
+            "0,9890"
+          ],
+          [
+            "<b>2,3</b>",
+            "0,9893",
+            "0,9896",
+            "0,9898",
+            "0,9901",
+            "0,9904",
+            "0,9906",
+            "0,9909",
+            "0,9911",
+            "0,9913",
+            "0,9916"
+          ],
+          [
+            "<b>2,4</b>",
+            "0,9918",
+            "0,9920",
+            "0,9922",
+            "0,9925",
+            "0,9927",
+            "0,9929",
+            "0,9931",
+            "0,9932",
+            "0,9934",
+            "0,9936"
+          ],
+          [
+            "<b>2,5</b>",
+            "0,9938",
+            "0,9940",
+            "0,9941",
+            "0,9943",
+            "0,9945",
+            "0,9946",
+            "0,9948",
+            "0,9949",
+            "0,9951",
+            "0,9952"
+          ],
+          [
+            "<b>2,6</b>",
+            "0,9953",
+            "0,9955",
+            "0,9956",
+            "0,9957",
+            "0,9959",
+            "0,9960",
+            "0,9961",
+            "0,9962",
+            "0,9963",
+            "0,9964"
+          ],
+          [
+            "<b>2,7</b>",
+            "0,9965",
+            "0,9966",
+            "0,9967",
+            "0,9968",
+            "0,9969",
+            "0,9970",
+            "0,9971",
+            "0,9972",
+            "0,9973",
+            "0,9974"
+          ],
+          [
+            "<b>2,8</b>",
+            "0,9974",
+            "0,9975",
+            "0,9976",
+            "0,9977",
+            "0,9977",
+            "0,9978",
+            "0,9979",
+            "0,9979",
+            "0,9980",
+            "0,9981"
+          ],
+          [
+            "<b>2,9</b>",
+            "0,9981",
+            "0,9982",
+            "0,9982",
+            "0,9983",
+            "0,9984",
+            "0,9984",
+            "0,9985",
+            "0,9985",
+            "0,9986",
+            "0,9986"
+          ],
+          [
+            "<b>3,0</b>",
+            "0,9987",
+            "0,9987",
+            "0,9987",
+            "0,9988",
+            "0,9988",
+            "0,9989",
+            "0,9989",
+            "0,9989",
+            "0,9990",
+            "0,9990"
+          ],
+          [
+            "<b>3,1</b>",
+            "0,9990",
+            "0,9991",
+            "0,9991",
+            "0,9991",
+            "0,9992",
+            "0,9992",
+            "0,9992",
+            "0,9992",
+            "0,9993",
+            "0,9993"
+          ]
+        ]
+      }
+    ]
+  }
+]

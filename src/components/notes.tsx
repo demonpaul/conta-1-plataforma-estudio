@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { EntryTable } from "@/components/entry-view";
-import { ReaderShell } from "@/components/reader-shell";
-import type { Block, NoteSection } from "@/lib/content/c2/teoria";
+import { EntryTable } from "./entry-view";
+import { ReaderShell } from "./reader-shell";
+import type { Block, NoteSection } from "@/lib/content/notes";
 
-/** HTML dels nostres propis apunts, filtrat en generar-lo (vegeu `lib/content/c2/teoria.ts`). */
+/** HTML dels nostres propis apunts, filtrat en generar-lo (vegeu `lib/content/notes.ts`). */
 const html = (s: string) => ({ dangerouslySetInnerHTML: { __html: s } });
 
 const BOX = {
@@ -75,7 +75,14 @@ function BlockView({ b }: { b: Block }) {
   }
 }
 
-export function Notes({ sections }: { sections: readonly NoteSection[] }) {
+export function Notes({
+  sections,
+  practice,
+}: {
+  sections: readonly NoteSection[];
+  /** Pàgina on es practica el temari. */
+  practice: string;
+}) {
   return (
     <ReaderShell
       tabs={sections.map((s) => ({
@@ -106,7 +113,7 @@ export function Notes({ sections }: { sections: readonly NoteSection[] }) {
               lang="ca"
               className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5"
             >
-              <Link href="/comptabilitat-2/estudi" className="btn btn-ghost">
+              <Link href={practice} className="btn btn-ghost">
                 Practica aquest tema
               </Link>
               {next && (

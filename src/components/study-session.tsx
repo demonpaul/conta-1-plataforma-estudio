@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { EntryView } from "./entry-view";
+import { FigureView } from "./figure-view";
 import { SaveStatus } from "./save-status";
 import { newSeed } from "./session-utils";
 import { saveStudySession } from "@/lib/actions/save";
@@ -49,7 +50,7 @@ export function StudySession({
   templateIds?: readonly string[];
 }) {
   const { bank, catalog, lang, temes: TEMES } = content;
-  const { templates } = bank;
+  const templates = content.studyTemplates ?? bank.templates;
   const counts = useMemo(() => {
     const m = new Map<number, number>();
     for (const t of templates) m.set(t.tema, (m.get(t.tema) ?? 0) + 1);
@@ -265,6 +266,7 @@ export function StudySession({
                 return (
                   <li key={a.question.id} lang={lang} className="card p-4 text-sm">
                     {a.question.context && <p className="text-muted">{a.question.context}</p>}
+                    {a.question.figure && <FigureView figure={a.question.figure} />}
                     <p className="font-medium">{a.question.prompt}</p>
                     {right && typeof right.value !== "string" && (
                       <div className="mt-2 overflow-x-auto rounded-lg bg-ok-bg p-2">
@@ -318,6 +320,7 @@ export function StudySession({
 
       <section className="mt-6" lang={lang}>
         {q.context && <p className="text-muted">{q.context}</p>}
+        {q.figure && <FigureView figure={q.figure} />}
         <h2 className="mt-1 text-lg font-semibold leading-snug" data-testid="enunciat">
           {q.prompt}
         </h2>
