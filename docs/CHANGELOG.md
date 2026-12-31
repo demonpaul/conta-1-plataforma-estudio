@@ -1,6 +1,6 @@
 # Canvis
 
-## 0.9.0 · sense publicar
+## 0.9.0 · 2026-12-31
 
 - Estadística I: 7 temes amb problemes de xifres noves (taules, tija i fulles i diagrames de caixa dibuixats), simulacre de 18 preguntes (error −0,33), apunts amb la taula N(0, 1), fallades i progrés.
 - Exàmens anteriors d'Estadística I: gener 2013, juliol 2014 i gener 2015, amb l'enunciat reescrit i explicació de cada opció.
@@ -13,13 +13,13 @@
 - Correcció respecte del material original: els resultats de l'immobilitzat intangible van a 670/770 (no 672/772, que són d'inversions immobiliàries), i el distractor «764» passa a ser el 765 del PGC de 1990.
 - Estadístiques i fallades separades per assignatura, sense canvis a la base de dades.
 
-## 0.7.0 · sense publicar
+## 0.7.0 · 2026-12-31
 
 - Teoria contínua: tots els temes en una sola pàgina amb pestanyes fixes per tema, barra de progrés de lectura i botó «Següent». Contingut ampliat (més variants i 20 exemples nous, tots validats).
 - Disseny modern: capçalera fixa amb vidre, navegació amb la secció activa, targetes amb ombra i fons amb llum de marca, botons nous, pàgina d'inici amb portada.
 - Configuració: encerts seguits per dominar una fallada, exportar les dades (JSON) i esborrar tot el progrés.
 
-## 0.6.0 · sense publicar
+## 0.6.0 · 2026-12-31
 
 - Teoria: resum dels 10 temes, mètode de classificació amb taula de comptes trampa, estructura de la PyG i el balanç, assentaments d'exemple en format d'examen (tots validats: quadren i fan servir comptes del quadre).
 - Nom «Plataforma Garnier», icona «PG», imatge per compartir i color de marca groc.
