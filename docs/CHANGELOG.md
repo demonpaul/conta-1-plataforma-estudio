@@ -1,5 +1,9 @@
 # Canvis
 
+## 0.9.1 · 2026-12-31
+
+- La imatge i la descripció que surten en compartir l'enllaç parlen de les tres assignatures.
+
 ## 0.9.0 · 2026-12-31
 
 - Estadística I: 7 temes amb problemes de xifres noves (taules, tija i fulles i diagrames de caixa dibuixats), simulacre de 18 preguntes (error −0,33), apunts amb la taula N(0, 1), fallades i progrés.
