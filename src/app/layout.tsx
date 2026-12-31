@@ -11,6 +11,9 @@ const anton = localFont({
 
 export const viewport: Viewport = { themeColor: "#0b0b0c" };
 
+// Text que es veu en compartir l'enllaç (en castellà, a petició del propietari).
+const DESCRIPTION = "Plataforma de estudio de Contabilidad 1, 2 y Estadística";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://conta-1-plataforma-estudio.vercel.app"),
   title: {
@@ -18,8 +21,14 @@ export const metadata: Metadata = {
     template: "%s · Plataforma Garnier",
   },
   applicationName: "Plataforma Garnier",
-  description:
-    "Pràctica, simulacres d'examen, teoria i vídeos de Comptabilitat I i II i Estadística I.",
+  description: DESCRIPTION,
+  openGraph: {
+    title: "Plataforma Garnier",
+    description: DESCRIPTION,
+    siteName: "Plataforma Garnier",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image", title: "Plataforma Garnier", description: DESCRIPTION },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
