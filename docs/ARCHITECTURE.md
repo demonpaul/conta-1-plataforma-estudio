@@ -24,7 +24,11 @@ Cada pregunta s'identifica com `plantilla#llavor`. El generador (`src/lib/engine
 
 Una plantilla retorna l'enunciat, la resposta correcta i distractors amb el seu perquè. `buildQuestion` només dona una pregunta si la correcta és vàlida (i quadra, si és un assentament), hi ha 3 distractors vàlids i diferents, i tots els comptes existeixen al catàleg; si no, ho torna a provar fins a 40 vegades i, si cal, retorna `null`.
 
-El contingut real viu a `src/lib/content/bank.ts`; `bank.test.ts` valida cada plantilla amb 300 llavors a la CI.
+El contingut de Comptabilitat I viu a `src/lib/content/` i el de Comptabilitat II a `src/lib/content/c2/`; cada `bank.test.ts` valida totes les plantilles amb 300 llavors a la CI.
+
+## Assignatures
+
+`src/lib/subjects.ts` defineix cada assignatura: ruta, seccions i prefix dels ids de plantilla. Per afegir-ne una: una entrada allà, el seu `SubjectContent` (banc, temes i comptes), una entrada a `registry.ts` i les pàgines a `src/app/<ruta>/`, que reutilitzen els components `StudySession`, `TestExamSession`, `SubjectStats`, `SubjectFailed` i `ReaderShell`.
 
 ## Estructura de carpetes
 

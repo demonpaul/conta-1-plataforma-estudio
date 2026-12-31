@@ -1,6 +1,6 @@
-# Plataforma Garnier · Comptabilitat I
+# Plataforma Garnier
 
-Aplicació web per practicar assentaments i la classificació de comptes de Comptabilitat I (PGC 2007).
+Aplicació web per estudiar Comptabilitat I i Comptabilitat II (PGC 2007): pràctica per temes, simulacres d'examen, teoria, vídeos i seguiment del progrés.
 
 ## Requisits
 

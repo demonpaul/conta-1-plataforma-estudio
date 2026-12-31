@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("es pot triar un tema i fer una ronda d'assentaments", async ({ page }) => {
-  await page.goto("/estudi");
+  await page.goto("/comptabilitat-1/estudi");
   const comenca = page.getByRole("button", { name: "Comença" });
   await expect(comenca).toBeDisabled();
   await page.getByLabel(/3\. IVA i impost sobre societats/).check();

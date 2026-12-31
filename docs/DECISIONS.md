@@ -30,3 +30,20 @@
 
 **Decisió:** icona «PG» i imatge per compartir pròpies, en negre i groc fosforit (#e3f21d), amb la tipografia Anton (llicència SIL OFL, inclosa a `src/fonts/Anton-OFL.txt`) servida des del repositori.
 **Motiu:** la propietària volia l'estil d'un cartel d'una altra marca; s'ha fet un disseny propi inspirat en aquest estil perquè la web és pública i no ha de dur logos de tercers.
+
+## ADR-007 · Diverses assignatures sense canviar l'esquema (2026-12-30)
+
+**Decisió:** cada assignatura té ruta pròpia (`/comptabilitat-1`, `/comptabilitat-2`) i els ids de les seves plantilles porten un prefix (`c2_`). Comptabilitat I no en porta, perquè ja hi ha progrés desat amb els ids antics. Les consultes filtren per aquest prefix.
+**Alternativa:** una columna `subject` a `attempts`, `attempt_answers` i `question_progress`.
+**Conseqüència:** cap migració ni risc per a les dades existents. L'assignatura d'un intent es dedueix de les seves respostes, i tot intent en té almenys una. Els temes desats han de ser entre 1 i 30.
+
+## ADR-008 · Vídeos servits des del repositori (2026-12-30)
+
+**Decisió:** els 5 episodis (900p, H.264, d'uns 55 MB cadascun) són a `public/videos/c2` i els serveix la CDN de Vercel, amb peticions per trossos.
+**Alternatives:** YouTube (caldria un compte i surt de la plataforma); Supabase Storage (límit de mida per fitxer i de transferència al pla gratuït).
+**Conseqüència:** el repositori creix uns 290 MB i l'historial de Git els conserva encara que s'esborrin: no s'han de tornar a pujar versions noves sense necessitat.
+
+## ADR-009 · Fórmules en MathML pregenerat (2026-12-30)
+
+**Decisió:** els apunts de Comptabilitat II es desen a `teoria.json` amb les fórmules ja convertides a MathML (KaTeX, fora de l'aplicació). El TeX original queda dins de cada fórmula (`annotation`).
+**Motiu:** cap dependència nova ni JavaScript de fórmules al navegador.

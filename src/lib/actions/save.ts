@@ -3,13 +3,17 @@
 import { z } from "zod";
 import { ACCOUNTS, catalog } from "@/lib/content/accounts";
 import { bank } from "@/lib/content/bank";
+import { EXAM_SPEC as C2_EXAM } from "@/lib/content/c2/temes";
+import { CONTENT } from "@/lib/content/registry";
 import { TEMES } from "@/lib/content/temes";
 import { createSupabaseServer as createSupabaseServerRaw } from "@/lib/db/server";
 import { tryReadSupabaseEnv } from "@/lib/db/env";
 import { ACCOUNT_CLASSES, type Question, createRng } from "@/lib/engine";
 import { buildExam, gradeExam } from "@/lib/exam/exam";
+import { type TestExamSpec, buildTestExam, gradeTestExam } from "@/lib/exam/test-exam";
 import { PYG_QUESTIONS } from "@/lib/exam/pyg";
 import { nextProgress } from "@/lib/progress";
+import { SUBJECT_IDS, type SubjectId } from "@/lib/subjects";
 
 async function createSupabaseServer() {
   if (!tryReadSupabaseEnv()) throw new Error("no-config");
@@ -87,6 +91,7 @@ async function persistAnswers(
 // ───────────── Sessió d'estudi o de fallades ─────────────
 
 const studySchema = z.object({
+  subject: z.enum(SUBJECT_IDS),
   mode: z.enum(["estudi", "falladas"]),
   startedAt: iso,
   answers: z
@@ -104,8 +109,9 @@ export async function saveStudySession(input: z.input<typeof studySchema>): Prom
   const userId = auth?.claims?.sub;
   if (!userId) return { saved: false, reason: "no-session" };
 
+  const subjectBank = CONTENT[parsed.data.subject].bank;
   const answers = parsed.data.answers
-    .map((a) => ({ question: bank.question(a.id), chosen: a.chosen }))
+    .map((a) => ({ question: subjectBank.question(a.id), chosen: a.chosen }))
     .filter((a): a is { question: Question; chosen: number } => a.question !== null);
   if (answers.length === 0) return { saved: false, reason: "invalid" };
   const correct = answers.filter((a) => a.chosen === a.question.correctIndex).length;
@@ -254,4 +260,60 @@ export async function saveExam(
     correct: r.classification.correct,
   });
   return { saved: true, grade: r.grade };
+}
+
+// ───────────── Examen tipus test ─────────────
+
+/** Assignatures amb examen tipus test i el seu repartiment. */
+const TEST_EXAMS: Partial<Record<SubjectId, TestExamSpec>> = { c2: C2_EXAM };
+
+const testExamSchema = z.object({
+  subject: z.enum(SUBJECT_IDS),
+  seed: z.number().int().min(0).max(0xffffffff),
+  startedAt: iso,
+  answers: z.array(z.number().int().min(0).max(3).nullable()).max(100),
+});
+
+export async function saveTestExam(
+  input: z.input<typeof testExamSchema>,
+): Promise<SaveResult & { grade?: number }> {
+  const parsed = testExamSchema.safeParse(input);
+  if (!parsed.success) return { saved: false, reason: "invalid" };
+  const spec = TEST_EXAMS[parsed.data.subject];
+  if (!spec) return { saved: false, reason: "invalid" };
+  const supabase = await createSupabaseServer().catch(() => null);
+  if (!supabase) return { saved: false, reason: "no-session" };
+  const { data: auth } = await supabase.auth.getClaims();
+  const userId = auth?.claims?.sub;
+  if (!userId) return { saved: false, reason: "no-session" };
+
+  // Com a la resta d'exàmens: el servidor el reconstrueix amb la llavor i el corregeix ell.
+  const exam = buildTestExam(CONTENT[parsed.data.subject].bank, spec, createRng(parsed.data.seed));
+  const r = gradeTestExam(exam, parsed.data.answers, spec.penalty);
+  const now = new Date();
+  const started = new Date(parsed.data.startedAt);
+  const { data: attempt, error } = await supabase
+    .from("attempts")
+    .insert({
+      user_id: userId,
+      mode: "examen",
+      started_at: started <= now ? started.toISOString() : now.toISOString(),
+      finished_at: now.toISOString(),
+      duration_s: Math.max(0, Math.round((now.getTime() - started.getTime()) / 1000)),
+      total: exam.length,
+      correct: r.correct,
+      wrong: r.wrong,
+      blank: r.blank,
+      score: r.grade,
+    })
+    .select("id")
+    .single();
+  if (error || !attempt) return { saved: false, reason: "error" };
+  const e = await persistAnswers(
+    supabase,
+    userId,
+    attempt.id,
+    exam.map((q, i) => ({ question: q, chosen: parsed.data.answers[i] ?? null })),
+  );
+  return e ? { saved: false, reason: "error" } : { saved: true, grade: r.grade };
 }

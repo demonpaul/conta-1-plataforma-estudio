@@ -20,6 +20,16 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // Adreces d'abans de tenir assignatures: tot era Comptabilitat I.
+  async redirects() {
+    return ["classificacio", "estudi", "examen", "fallades", "teoria", "estadistiques"].map(
+      (s) => ({
+        source: `/${s}`,
+        destination: `/comptabilitat-1/${s}`,
+        permanent: false,
+      }),
+    );
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
