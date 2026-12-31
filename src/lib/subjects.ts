@@ -1,6 +1,6 @@
 /** Assignatures de la plataforma i què ofereix cadascuna. Sense contingut: es pot importar des de qualsevol lloc. */
-export type SubjectId = "c1" | "c2";
-export const SUBJECT_IDS = ["c1", "c2"] as const satisfies readonly SubjectId[];
+export type SubjectId = "c1" | "c2" | "est";
+export const SUBJECT_IDS = ["c1", "c2", "est"] as const satisfies readonly SubjectId[];
 
 export interface Section {
   /** Segment de la ruta dins de l'assignatura. */
@@ -47,6 +47,21 @@ export const SUBJECTS: Readonly<Record<SubjectId, Subject>> = {
       { slug: "fallades", label: "Fallades" },
       { slug: "teoria", label: "Teoria" },
       { slug: "estadistiques", label: "Estadístiques" },
+    ],
+  },
+  est: {
+    id: "est",
+    path: "/estadistica-1",
+    name: "Estadística I",
+    short: "Estadística",
+    prefix: "est_",
+    sections: [
+      { slug: "estudi", label: "Estudi" },
+      { slug: "examen", label: "Examen" },
+      { slug: "anteriors", label: "Exàmens anteriors" },
+      { slug: "fallades", label: "Fallades" },
+      { slug: "teoria", label: "Teoria" },
+      { slug: "estadistiques", label: "El meu progrés" },
     ],
   },
 };

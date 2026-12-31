@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import { Notes } from "@/components/notes";
 import { APUNTES } from "@/lib/content/c2/teoria";
-import { Notes } from "./notes";
 import { TheoryTabs } from "./theory-tabs";
 
 export const metadata: Metadata = { title: "Teoria · Comptabilitat II" };
@@ -17,7 +17,7 @@ export default function TeoriaPage() {
           toca una pestanya per saltar-hi.
         </p>
       </header>
-      <Notes sections={APUNTES} />
+      <Notes sections={APUNTES} practice="/comptabilitat-2/estudi" />
     </main>
   );
 }

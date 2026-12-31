@@ -6,9 +6,24 @@ export type OptionValue = string | Entry;
 
 export type QuestionKind = "assentament" | "calcul" | "teoria";
 
+/** Dades que acompanyen l'enunciat: una taula, un diagrama de tija i fulles o un diagrama de caixa. */
+export type Figure =
+  | { kind: "table"; head: readonly string[]; rows: ReadonlyArray<readonly string[]> }
+  | { kind: "text"; text: string }
+  | {
+      kind: "boxplot";
+      min: number;
+      q1: number;
+      median: number;
+      q3: number;
+      max: number;
+      outliers: readonly number[];
+    };
+
 /** El que retorna una plantilla per a una llavor concreta. */
 export interface Generated {
   context?: string;
+  figure?: Figure;
   prompt: string;
   correct: OptionValue;
   correctWhy: string;
@@ -40,6 +55,7 @@ export interface Question {
   tema: number;
   kind: QuestionKind;
   context: string;
+  figure: Figure | null;
   prompt: string;
   options: readonly Option[];
   correctIndex: number;
@@ -115,6 +131,7 @@ export function buildQuestion(
       tema: tpl.tema,
       kind: tpl.kind,
       context: g.context ?? "",
+      figure: g.figure ?? null,
       prompt: g.prompt,
       options,
       correctIndex: options.findIndex((o) => o.correct),

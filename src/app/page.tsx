@@ -3,6 +3,9 @@ import { templates as c1Templates } from "@/lib/content/bank";
 import { bank as c2Bank } from "@/lib/content/c2/bank";
 import { TEMES as C2_TEMES } from "@/lib/content/c2/temes";
 import { VIDEOS } from "@/lib/content/c2/videos";
+import { studyTemplates as estTemplates } from "@/lib/content/est/bank";
+import { PAST_EXAMS } from "@/lib/content/est/passats";
+import { TEMES as EST_TEMES } from "@/lib/content/est/temes";
 import { TEMES as C1_TEMES } from "@/lib/content/temes";
 import { SUBJECTS } from "@/lib/subjects";
 
@@ -21,6 +24,15 @@ const CARDS = [
       `${VIDEOS.length} vídeos`,
     ],
   },
+  {
+    ...SUBJECTS.est,
+    text: "Descriptiva, regressió, probabilitat, variable aleatòria, binomial i normal.",
+    facts: [
+      `${EST_TEMES.length} temes`,
+      `${estTemplates.length} models`,
+      `${PAST_EXAMS.length} exàmens anteriors`,
+    ],
+  },
 ];
 
 export default function Home() {
@@ -36,11 +48,11 @@ export default function Home() {
         <p className="mt-8 text-xl font-semibold">Quina assignatura vols estudiar?</p>
       </section>
 
-      <ul className="grid gap-4 md:grid-cols-2">
+      <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {CARDS.map((c) => (
           <li key={c.id}>
             <Link href={c.path} className="card card-hover flex h-full min-h-56 flex-col p-7">
-              <h2 className="display text-4xl sm:text-5xl">{c.name}</h2>
+              <h2 className="display text-4xl">{c.name}</h2>
               <p className="mt-3 max-w-sm text-muted">{c.text}</p>
               <span className="mt-auto flex flex-wrap gap-2 pt-8">
                 {c.facts.map((f) => (
@@ -55,17 +67,6 @@ export default function Home() {
             </Link>
           </li>
         ))}
-        <li className="card flex flex-wrap items-center justify-between gap-3 border-dashed p-6 md:col-span-2">
-          <span>
-            <span className="display text-2xl text-muted">Estadística I</span>
-            <span className="block text-sm text-muted">
-              En preparació: pràctica, estudi, teoria i exàmens d&apos;altres anys.
-            </span>
-          </span>
-          <span className="rounded-full border border-line px-2.5 py-0.5 text-xs font-medium text-muted">
-            Aviat
-          </span>
-        </li>
       </ul>
     </main>
   );

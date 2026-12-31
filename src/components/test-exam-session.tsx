@@ -8,9 +8,11 @@ import {
   type TestExamResult,
   type TestExamSpec,
   buildTestExam,
+  examDistribution,
   gradeTestExam,
 } from "@/lib/exam/test-exam";
 import { EntryView } from "./entry-view";
+import { FigureView } from "./figure-view";
 import { SaveStatus } from "./save-status";
 import { newSeed, useElapsed } from "./session-utils";
 import { Explanation } from "./study-session";
@@ -24,19 +26,23 @@ type Answers = Array<number | null>;
 export function TestExamSession({
   content,
   spec,
+  past,
 }: {
   content: SubjectContent;
   spec: TestExamSpec;
+  /** Identificador de l'examen d'un altre any, si no és un simulacre. */
+  past?: string;
 }) {
+  const dist = examDistribution(content.bank, spec);
   const [exam, setExam] = useState<Question[] | null>(null);
   const [meta, setMeta] = useState({ seed: 0, startedAt: "" });
   const [answers, setAnswers] = useState<Answers>([]);
   const [result, setResult] = useState<TestExamResult | null>(null);
-  const size = Object.values(spec.dist).reduce((a, b) => a + b, 0);
+  const size = Object.values(dist).reduce((a, b) => a + b, 0);
 
   const start = () => {
     const seed = newSeed();
-    const questions = buildTestExam(content.bank, spec, createRng(seed));
+    const questions = buildTestExam(content, spec, createRng(seed));
     setMeta({ seed, startedAt: new Date().toISOString() });
     setExam(questions);
     setAnswers(questions.map(() => null));
@@ -57,7 +63,12 @@ export function TestExamSession({
       <div>
         <ul className="grid gap-3 sm:grid-cols-3">
           {[
-            [`${size} preguntes`, "Tipus test, amb 4 opcions, de tot el temari i barrejades"],
+            [
+              `${size} preguntes`,
+              spec.fixed
+                ? "Amb 4 opcions, les mateixes i en l'ordre de l'examen"
+                : "Tipus test, amb 4 opcions, de tot el temari i barrejades",
+            ],
             ["Nota sobre 10", `Encert +1, error −${short(spec.penalty)} i en blanc 0`],
             ["Correcció al final", "La veuràs quan el lliuris, amb el perquè de cada resposta"],
           ].map(([t, d]) => (
@@ -73,8 +84,8 @@ export function TestExamSession({
         <h2 className="mt-10 font-semibold">Quant pesa cada tema</h2>
         <ul className="mt-3 space-y-2 text-sm">
           {content.temes.map((t) => {
-            const n = spec.dist[t.n] ?? 0;
-            const max = Math.max(...Object.values(spec.dist));
+            const n = dist[t.n] ?? 0;
+            const max = Math.max(...Object.values(dist));
             return (
               <li key={t.n} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1">
                 <span lang={content.lang}>
@@ -107,6 +118,7 @@ export function TestExamSession({
         meta={meta}
         content={content}
         spec={spec}
+        past={past}
         onRestart={start}
       />
     );
@@ -198,6 +210,7 @@ function InProgress({
       </p>
       <section className="mt-1" lang={content.lang}>
         {q.context && <p className="text-muted">{q.context}</p>}
+        {q.figure && <FigureView figure={q.figure} />}
         <h2 className="mt-1 text-lg font-semibold leading-snug" data-testid="enunciat">
           {q.prompt}
         </h2>
@@ -265,6 +278,7 @@ function Review({
   meta,
   content,
   spec,
+  past,
   onRestart,
 }: {
   exam: Question[];
@@ -273,12 +287,13 @@ function Review({
   meta: { seed: number; startedAt: string };
   content: SubjectContent;
   spec: TestExamSpec;
+  past?: string;
   onRestart: () => void;
 }) {
   const [filter, setFilter] = useState<Filter>(r.wrong > 0 ? "errors" : "totes");
   const save = useCallback(
-    () => saveTestExam({ subject: content.id, ...meta, answers }),
-    [content.id, meta, answers],
+    () => saveTestExam({ subject: content.id, past, ...meta, answers }),
+    [content.id, past, meta, answers],
   );
   const shown = exam
     .map((q, i) => ({ q, i, chosen: answers[i] ?? null }))
@@ -370,6 +385,7 @@ function Review({
                 Pregunta {i + 1} · Tema {q.tema}
               </p>
               {q.context && <p className="mt-1 text-muted">{q.context}</p>}
+              {q.figure && <FigureView figure={q.figure} />}
               <p className="mt-1 font-medium">{q.prompt}</p>
               {right && (
                 <div className="mt-2 overflow-x-auto rounded-lg bg-ok-bg p-2">
@@ -402,7 +418,7 @@ function Review({
         })}
       </ul>
       <button type="button" onClick={onRestart} className="mt-10 btn btn-primary">
-        Fes un altre examen
+        {past ? "Torna a fer l'examen" : "Fes un altre examen"}
       </button>
     </section>
   );

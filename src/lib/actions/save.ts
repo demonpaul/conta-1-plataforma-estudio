@@ -4,6 +4,7 @@ import { z } from "zod";
 import { ACCOUNTS, catalog } from "@/lib/content/accounts";
 import { bank } from "@/lib/content/bank";
 import { EXAM_SPEC as C2_EXAM } from "@/lib/content/c2/temes";
+import { EXAM_SPEC as EST_EXAM, pastExamSpec } from "@/lib/content/est/temes";
 import { CONTENT } from "@/lib/content/registry";
 import { TEMES } from "@/lib/content/temes";
 import { createSupabaseServer as createSupabaseServerRaw } from "@/lib/db/server";
@@ -265,10 +266,18 @@ export async function saveExam(
 // ───────────── Examen tipus test ─────────────
 
 /** Assignatures amb examen tipus test i el seu repartiment. */
-const TEST_EXAMS: Partial<Record<SubjectId, TestExamSpec>> = { c2: C2_EXAM };
+const TEST_EXAMS: Partial<Record<SubjectId, TestExamSpec>> = {
+  c2: C2_EXAM,
+  est: EST_EXAM,
+};
 
 const testExamSchema = z.object({
   subject: z.enum(SUBJECT_IDS),
+  /** Examen d'un altre any (només Estadística I); si no hi és, és un simulacre. */
+  past: z
+    .string()
+    .regex(/^[a-z0-9]{1,20}$/)
+    .optional(),
   seed: z.number().int().min(0).max(0xffffffff),
   startedAt: iso,
   answers: z.array(z.number().int().min(0).max(3).nullable()).max(100),
@@ -279,7 +288,8 @@ export async function saveTestExam(
 ): Promise<SaveResult & { grade?: number }> {
   const parsed = testExamSchema.safeParse(input);
   if (!parsed.success) return { saved: false, reason: "invalid" };
-  const spec = TEST_EXAMS[parsed.data.subject];
+  const { subject, past } = parsed.data;
+  const spec = past ? (subject === "est" ? pastExamSpec(past) : null) : TEST_EXAMS[subject];
   if (!spec) return { saved: false, reason: "invalid" };
   const supabase = await createSupabaseServer().catch(() => null);
   if (!supabase) return { saved: false, reason: "no-session" };
@@ -288,7 +298,7 @@ export async function saveTestExam(
   if (!userId) return { saved: false, reason: "no-session" };
 
   // Com a la resta d'exàmens: el servidor el reconstrueix amb la llavor i el corregeix ell.
-  const exam = buildTestExam(CONTENT[parsed.data.subject].bank, spec, createRng(parsed.data.seed));
+  const exam = buildTestExam(CONTENT[subject], spec, createRng(parsed.data.seed));
   const r = gradeTestExam(exam, parsed.data.answers, spec.penalty);
   const now = new Date();
   const started = new Date(parsed.data.startedAt);

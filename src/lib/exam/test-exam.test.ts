@@ -5,23 +5,23 @@ import { createRng } from "@/lib/engine";
 import { buildTestExam, gradeTestExam } from "./test-exam";
 
 describe("examen tipus test", () => {
-  const exam = buildTestExam(bank, EXAM_SPEC, createRng(7));
+  const exam = buildTestExam({ bank }, EXAM_SPEC, createRng(7));
 
   it("té 60 preguntes amb el repartiment per temes", () => {
     expect(exam).toHaveLength(60);
-    for (const [tema, n] of Object.entries(EXAM_SPEC.dist))
+    for (const [tema, n] of Object.entries(EXAM_SPEC.dist!))
       expect(exam.filter((q) => q.tema === Number(tema))).toHaveLength(n);
   });
 
   it("no repeteix cap model dins d'un examen", () => {
     for (let s = 0; s < 40; s++) {
-      const e = buildTestExam(bank, EXAM_SPEC, createRng(s));
+      const e = buildTestExam({ bank }, EXAM_SPEC, createRng(s));
       expect(new Set(e.map((q) => q.templateId)).size).toBe(60);
     }
   });
 
   it("és reproduïble amb la mateixa llavor", () => {
-    expect(buildTestExam(bank, EXAM_SPEC, createRng(7)).map((q) => q.id)).toEqual(
+    expect(buildTestExam({ bank }, EXAM_SPEC, createRng(7)).map((q) => q.id)).toEqual(
       exam.map((q) => q.id),
     );
   });
