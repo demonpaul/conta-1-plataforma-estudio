@@ -3,6 +3,7 @@ import { SubjectHome } from "@/components/subject-home";
 import { studyTemplates } from "@/lib/content/est/bank";
 import { PAST_EXAMS } from "@/lib/content/est/passats";
 import { TEMES } from "@/lib/content/est/temes";
+import { VIDEOS } from "@/lib/content/est/videos";
 
 export const metadata: Metadata = { title: "Estadística I" };
 
@@ -14,8 +15,14 @@ export default function Estadistica1Page() {
       intro="De les taules de freqüències a la normal: problemes amb dades noves, resolts pas a pas."
       cards={[
         {
+          slug: "teoria/videos",
+          title: "Vídeos",
+          text: `${VIDEOS.length} vídeos: l'estratègia d'examen i cada tema, amb preguntes resoltes pas a pas.`,
+          tag: "Per començar",
+        },
+        {
           slug: "teoria",
-          title: "Teoria",
+          title: "Apunts",
           text: "Fórmules, exemples, trampes típiques i la taula de la N(0, 1).",
           tag: "Per llegir",
         },

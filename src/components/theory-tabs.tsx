@@ -1,18 +1,24 @@
 import Link from "next/link";
 
-const TABS = [
-  { href: "/comptabilitat-2/teoria", label: "Apunts" },
-  { href: "/comptabilitat-2/teoria/videos", label: "Vídeos" },
-] as const;
-
 /** Les dues parts de la teoria: apunts i vídeos. */
-export function TheoryTabs({ current }: { current: (typeof TABS)[number]["label"] }) {
+export function TheoryTabs({
+  base,
+  current,
+}: {
+  /** Adreça de la teoria de l'assignatura. */
+  base: `/${string}/teoria`;
+  current: "Apunts" | "Vídeos";
+}) {
+  const tabs = [
+    { href: base, label: "Apunts" },
+    { href: `${base}/videos`, label: "Vídeos" },
+  ] as const;
   return (
     <nav
       aria-label="Parts de la teoria"
       className="mt-5 inline-flex rounded-full border border-line p-1"
     >
-      {TABS.map((t) => (
+      {tabs.map((t) => (
         <Link
           key={t.href}
           href={t.href}

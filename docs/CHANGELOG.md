@@ -1,5 +1,9 @@
 # Canvis
 
+## 0.10.0 · 2027-01-02
+
+- Vídeos de teoria d'Estadística I: estratègia d'examen i els 7 temes, amb capítols, a Teoria → Vídeos.
+
 ## 0.9.1 · 2026-12-31
 
 - La imatge i la descripció que surten en compartir l'enllaç parlen de les tres assignatures.

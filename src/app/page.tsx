@@ -2,10 +2,11 @@ import Link from "next/link";
 import { templates as c1Templates } from "@/lib/content/bank";
 import { bank as c2Bank } from "@/lib/content/c2/bank";
 import { TEMES as C2_TEMES } from "@/lib/content/c2/temes";
-import { VIDEOS } from "@/lib/content/c2/videos";
+import { VIDEOS as C2_VIDEOS } from "@/lib/content/c2/videos";
 import { studyTemplates as estTemplates } from "@/lib/content/est/bank";
 import { PAST_EXAMS } from "@/lib/content/est/passats";
 import { TEMES as EST_TEMES } from "@/lib/content/est/temes";
+import { VIDEOS as EST_VIDEOS } from "@/lib/content/est/videos";
 import { TEMES as C1_TEMES } from "@/lib/content/temes";
 import { SUBJECTS } from "@/lib/subjects";
 
@@ -21,7 +22,7 @@ const CARDS = [
     facts: [
       `${C2_TEMES.length} temes`,
       `${c2Bank.templates.length} models`,
-      `${VIDEOS.length} vídeos`,
+      `${C2_VIDEOS.length} vídeos`,
     ],
   },
   {
@@ -30,6 +31,7 @@ const CARDS = [
     facts: [
       `${EST_TEMES.length} temes`,
       `${estTemplates.length} models`,
+      `${EST_VIDEOS.length} vídeos`,
       `${PAST_EXAMS.length} exàmens anteriors`,
     ],
   },
