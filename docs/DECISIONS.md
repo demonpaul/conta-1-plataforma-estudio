@@ -42,6 +42,7 @@
 **Decisió:** els 5 episodis (900p, H.264, d'uns 55 MB cadascun) són a `public/videos/c2` i els serveix la CDN de Vercel, amb peticions per trossos.
 **Alternatives:** YouTube (caldria un compte i surt de la plataforma); Supabase Storage (límit de mida per fitxer i de transferència al pla gratuït).
 **Conseqüència:** el repositori creix uns 290 MB i l'historial de Git els conserva encara que s'esborrin: no s'han de tornar a pujar versions noves sense necessitat.
+**Ampliació (2027-01-02):** els 8 vídeos d'Estadística I (uns 100 MB en total) són a `public/videos/est`, sense recomprimir i sense subtítols.
 
 ## ADR-009 · Fórmules en MathML pregenerat (2026-12-30)
 

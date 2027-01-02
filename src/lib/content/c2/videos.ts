@@ -1,17 +1,4 @@
-export interface Chapter {
-  /** Segon en què comença. */
-  at: number;
-  title: string;
-}
-
-export interface Episode {
-  n: number;
-  title: string;
-  /** Durada en segons. */
-  duration: number;
-  temes: readonly number[];
-  chapters: readonly Chapter[];
-}
+import type { Episode } from "../videos";
 
 /** Vídeos de teoria de Comptabilitat II (en castellà). Els fitxers són a `public/videos/c2`. */
 export const VIDEOS: readonly Episode[] = [
@@ -132,6 +119,3 @@ export const VIDEOS: readonly Episode[] = [
     ],
   },
 ];
-
-export const videoFile = (n: number, ext: "mp4" | "vtt" | "jpg") =>
-  `/videos/c2/episodi-${n}.${ext}`;

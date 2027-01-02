@@ -2,15 +2,21 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { type Episode, videoFile } from "@/lib/content/c2/videos";
 import type { Tema } from "@/lib/content/temes";
+import { type Episode, type VideoDir, videoFile } from "@/lib/content/videos";
 
-const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+const labelOf = (e: Episode) => e.label ?? `Episodi ${e.n}`;
 
 export function VideoLibrary({
+  dir,
+  subtitles = false,
   episodes,
   temes,
 }: {
+  dir: VideoDir;
+  /** Si cada episodi té el seu fitxer de subtítols. */
+  subtitles?: boolean;
   episodes: readonly Episode[];
   temes: readonly Tema[];
 }) {
@@ -46,16 +52,23 @@ export function VideoLibrary({
             controls
             playsInline
             preload="metadata"
-            poster={videoFile(ep.n, "jpg")}
+            poster={videoFile(dir, ep.n, "jpg")}
             onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
             className="aspect-video w-full rounded-2xl bg-black"
-            aria-label={`Episodi ${ep.n}: ${ep.title}`}
+            aria-label={`${labelOf(ep)}: ${ep.title}`}
           >
-            <source src={videoFile(ep.n, "mp4")} type="video/mp4" />
-            <track kind="subtitles" src={videoFile(ep.n, "vtt")} srcLang="es" label="Español" />
+            <source src={videoFile(dir, ep.n, "mp4")} type="video/mp4" />
+            {subtitles && (
+              <track
+                kind="subtitles"
+                src={videoFile(dir, ep.n, "vtt")}
+                srcLang="es"
+                label="Español"
+              />
+            )}
           </video>
           <p className="mt-4 text-sm text-muted">
-            Episodi {ep.n} · {clock(ep.duration)}
+            {labelOf(ep)} · {clock(ep.duration)}
           </p>
           <h2 className="mt-1 text-2xl font-semibold" lang="es">
             {ep.title}
@@ -95,7 +108,7 @@ export function VideoLibrary({
         </section>
       </div>
 
-      <h2 className="mt-12 text-lg font-semibold">Tots els episodis</h2>
+      <h2 className="mt-12 text-lg font-semibold">Tots els vídeos</h2>
       <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {episodes.map((e) => (
           <li key={e.n}>
@@ -109,7 +122,7 @@ export function VideoLibrary({
             >
               <span className="relative block aspect-video w-full">
                 <Image
-                  src={videoFile(e.n, "jpg")}
+                  src={videoFile(dir, e.n, "jpg")}
                   alt=""
                   fill
                   sizes="(min-width: 1024px) 20rem, (min-width: 640px) 50vw, 100vw"
@@ -120,7 +133,7 @@ export function VideoLibrary({
                 </span>
               </span>
               <span className="block p-4">
-                <span className="block text-xs text-muted">Episodi {e.n}</span>
+                <span className="block text-xs text-muted">{labelOf(e)}</span>
                 <span className="mt-0.5 block font-semibold" lang="es">
                   {e.title}
                 </span>

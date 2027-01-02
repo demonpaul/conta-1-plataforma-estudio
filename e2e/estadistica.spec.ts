@@ -34,3 +34,21 @@ test("la teoria d'Estadística I té la taula de la normal", async ({ page }) =>
   await expect(page.getByRole("tabpanel")).toHaveCount(11);
   await expect(page.getByRole("cell", { name: "0,9750", exact: true })).toBeAttached();
 });
+
+test("els vídeos d'Estadística I s'obren des de la teoria i es poden saltar", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/estadistica-1/teoria");
+  await page.getByRole("link", { name: "Vídeos", exact: true }).click();
+  await expect(page).toHaveURL("/estadistica-1/teoria/videos");
+  await page.getByRole("button", { name: /Tema 7/ }).click();
+  await expect(page.locator("video source")).toHaveAttribute("src", "/videos/est/episodi-7.mp4");
+  await expect(page.getByRole("button", { name: /Poisson/ })).toBeVisible();
+  for (let n = 0; n <= 7; n++) {
+    const res = await request.get(`/videos/est/episodi-${n}.mp4`, {
+      headers: { range: "bytes=1000-1999" },
+    });
+    expect(res.status()).toBe(206);
+  }
+});
